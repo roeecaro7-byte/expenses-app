@@ -2,10 +2,11 @@
  * הוצאות - שרת קטן לאפליקציה.
  * מותקן בתוך הגוגל שיט (הרחבות > Apps Script) ומפורסם כ-Web app.
  * כל בקשה חייבת לכלול את המפתח שמופיע בגיליון "הגדרות" (תא D9).
+ * אם הפרויקט לא מחובר ישירות לגיליון: Project Settings > Script Properties > SHEET_ID = מזהה הגיליון.
  */
 
 var MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
-var DAYS = ["א'", "ב'", "ג'", "ד'", "ה'", "ו'", "ש'"];
+var DAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];   // גרש עברי, כמו בשורות הקיימות
 var FIRST_ROW = 5;          // שורת הנתונים הראשונה בכל חודש
 var SETTINGS = 'הגדרות';
 var KEY_CELL = 'D9';
@@ -58,7 +59,7 @@ function checkKey_(key) {
 }
 
 /* ---------- עזר ---------- */
-function ss_() { return SpreadsheetApp.getActiveSpreadsheet(); }
+function ss_() { if (!ss_.c) { var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID'); ss_.c = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet(); } return ss_.c; }   // מזהה הגיליון נשמר ב-Script Properties בשם SHEET_ID
 function yy_() { return String(ss_().getSheetByName(SETTINGS).getRange(YEAR_CELL).getValue()).trim(); }
 function sheetName_(m) { return MONTHS[m - 1] + ' ' + yy_(); }
 
@@ -124,7 +125,7 @@ function addMany_(items) {
     writeRow_(sh, lastDataRow_(sh) + 1, it);
     if (it.id) { done.push(it.id); added.push(it.id); }
   });
-  setProp_('ids', done.slice(-500));
+  setProp_('ids', done.slice(-300));   // ערך ב-PropertiesService מוגבל ל-9KB
   return { ok: true, added: added };
 }
 
