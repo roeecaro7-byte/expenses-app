@@ -11,6 +11,8 @@ var FIRST_ROW = 5;          // שורת הנתונים הראשונה בכל ח�
 var SETTINGS = 'הגדרות';
 var KEY_CELL = 'D9';
 var YEAR_CELL = 'D5';
+var TAGS_COL = 14;          // עמודה N: קטגוריות נוספות (למשל סשה), מופרדות בפסיק
+var SUBS_RANGE = 'J5:N40';  // בגיליון ההגדרות: מנויים וחיובים קבועים (שם, סכום, תדירות, יום בחודש, עד מתי)
 
 function doPost(e) {
   var out;
@@ -43,6 +45,7 @@ function route_(req) {
     case 'delete':    return deleteRow_(req.ref);
     case 'setFavs':   return setProp_('favs', req.favs || []);
     case 'setWallet': return setWallet_(req.amount);
+    case 'setSubs':   return setSubs_(req.subs || []);
     default: throw new Error('פעולה לא מוכרת');
   }
 }
@@ -111,6 +114,7 @@ function rowValues_(it) {
 function writeRow_(sh, row, it) {
   sh.getRange(row, 2).setNumberFormat('@');
   sh.getRange(row, 2, 1, 9).setValues([rowValues_(it)]);
+  sh.getRange(row, TAGS_COL).setValue((it.tags || []).map(function (t) { return String(t).trim(); }).filter(String).join(', '));
 }
 
 /* ---------- פעולות ---------- */
@@ -151,9 +155,13 @@ function deleteRow_(ref) {
     var below = sh.getRange(r + 1, 2, last - r, 9).getValues();
     sh.getRange(r, 2, 1, 1).setNumberFormat('@');
     sh.getRange(r, 2, last - r, 9).setValues(below);
+    // גם ההערות (M) והתגיות (N) עולות יחד עם השורה. K ו-L לא זזים
+    var side = sh.getRange(r + 1, 13, last - r, 2).getValues();
+    sh.getRange(r, 13, last - r, 2).setValues(side);
   }
   sh.getRange(last, 2, 1, 8).clearContent();
   sh.getRange(last, 10).setValue(false);
+  sh.getRange(last, 13, 1, 2).clearContent();
   return { ok: true };
 }
 
@@ -180,7 +188,7 @@ function getData_() {
     if (m === now.getMonth() + 1) wallet = sh.getRange('K11').getValue();
     var last = lastDataRow_(sh);
     if (last < FIRST_ROW) continue;
-    var v = sh.getRange(FIRST_ROW, 2, last - FIRST_ROW + 1, 9).getValues();
+    var v = sh.getRange(FIRST_ROW, 2, last - FIRST_ROW + 1, 13).getValues();
     v.forEach(function (r, i) {
       if (!String(r[2]).trim() && !String(r[3]).trim()) return;
       var day = parseInt(String(r[0]), 10) || 1;
@@ -195,11 +203,34 @@ function getData_() {
         payment: String(r[4]).trim() || (cash ? 'מזומן' : 'אשראי'),
         amount: Math.round((cash + cc) * 100) / 100,
         category: String(r[7]).trim(),
-        music: r[8] === true
+        music: r[8] === true,
+        tags: String(r[12] || '').split(',').map(function (t) { return t.trim(); }).filter(String)
       });
     });
   }
-  return { rows: rows, categories: cats, favs: getProp_('favs') || [], wallet: wallet, year: '20' + yy_() };
+  return { rows: rows, categories: cats, favs: getProp_('favs') || [], wallet: wallet, year: '20' + yy_(), subs: getSubs_(set) };
+}
+
+/* ---------- מנויים וחיובים קבועים (בגיליון ההגדרות) ---------- */
+function getSubs_(set) {
+  var tz = ss_().getSpreadsheetTimeZone();
+  return set.getRange(SUBS_RANGE).getValues().map(function (r, i) {
+    var name = String(r[0]).trim();
+    if (!name) return null;
+    var end = r[4] instanceof Date ? Utilities.formatDate(r[4], tz, 'yyyy-MM-dd') : String(r[4] || '').trim();
+    return { id: 's' + i, name: name, amount: typeof r[1] === 'number' ? r[1] : '', cycle: String(r[2]).trim() === 'שנתי' ? 'year' : 'month', day: Number(r[3]) || '', end: end };
+  }).filter(Boolean);
+}
+
+function setSubs_(list) {
+  var rg = ss_().getSheetByName(SETTINGS).getRange(SUBS_RANGE);
+  var rows = rg.getValues().map(function () { return ['', '', '', '', '']; });
+  list.slice(0, rows.length).forEach(function (x, i) {
+    var amt = Number(x.amount);
+    rows[i] = [String(x.name || '').trim(), amt > 0 ? amt : '', x.cycle === 'year' ? 'שנתי' : 'חודשי', Number(x.day) || '', x.cycle === 'year' && x.end ? String(x.end) : ''];
+  });
+  rg.setValues(rows);
+  return { ok: true };
 }
 
 /* ---------- אחסון קטן (מועדפים וכו׳) ---------- */
