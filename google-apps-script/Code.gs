@@ -13,6 +13,7 @@ var KEY_CELL = 'D9';
 var YEAR_CELL = 'D5';
 var TAGS_COL = 14;          // עמודה N: קטגוריות נוספות (למשל סשה), מופרדות בפסיק
 var SUBS_RANGE = 'J5:N40';  // בגיליון ההגדרות: מנויים וחיובים קבועים (שם, סכום, תדירות, יום בחודש, עד מתי)
+var BIT_CELL = 'K43';        // בגיליון ההגדרות: יתרה בביט
 
 function doPost(e) {
   var out;
@@ -46,6 +47,7 @@ function route_(req) {
     case 'setFavs':   return setProp_('favs', req.favs || []);
     case 'setWallet': return setWallet_(req.amount);
     case 'setSubs':   return setSubs_(req.subs || []);
+    case 'setBit':    return setBit_(req.amount);
     default: throw new Error('פעולה לא מוכרת');
   }
 }
@@ -103,7 +105,7 @@ function rowValues_(it) {
     DAYS[d.getDay()],
     String(it.store || '').trim(),
     String(it.details || '').trim(),
-    cash ? 'מזומן' : 'אשראי',
+    it.payment === 'ביט' ? 'ביט' : cash ? 'מזומן' : 'אשראי',
     cash ? amount : '',
     cash ? '' : amount,
     String(it.category || '').trim(),
@@ -165,6 +167,11 @@ function deleteRow_(ref) {
   return { ok: true };
 }
 
+function setBit_(amount) {
+  ss_().getSheetByName(SETTINGS).getRange(BIT_CELL).setValue(Number(amount) || 0);
+  return { ok: true };
+}
+
 function setWallet_(amount) {
   var m = new Date().getMonth() + 1;
   getOrCreateMonth_(m).getRange('K11').setValue(Number(amount) || 0);
@@ -208,7 +215,7 @@ function getData_() {
       });
     });
   }
-  return { rows: rows, categories: cats, favs: getProp_('favs') || [], wallet: wallet, year: '20' + yy_(), subs: getSubs_(set) };
+  return { rows: rows, categories: cats, favs: getProp_('favs') || [], wallet: wallet, year: '20' + yy_(), subs: getSubs_(set), bit: set.getRange(BIT_CELL).getValue() };
 }
 
 /* ---------- מנויים וחיובים קבועים (בגיליון ההגדרות) ---------- */
