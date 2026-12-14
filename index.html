@@ -80,7 +80,9 @@ svg.s{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.3;stro
 
 /* בורר חודש */
 .mpick{display:flex;align-items:center;gap:6px}
-.mpick b{font-size:27px;font-weight:700;letter-spacing:-.4px;white-space:nowrap;display:inline-block}
+.mpick .mnb{background:none;border:0;padding:2px 4px;color:inherit;display:flex;align-items:center;gap:5px}
+.mpick .mnb::after{content:"";width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+.mpick b{font-size:22px;font-weight:700;letter-spacing:-.4px;white-space:nowrap;display:inline-block}
 .mpick b.swap{animation:swap .4s var(--spring)}
 @keyframes swap{from{opacity:0;transform:translateY(8px)}}
 .icon-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;padding:0;flex:none;color:var(--text)}
@@ -98,6 +100,7 @@ svg.s{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.3;stro
 /* הוספה מהירה */
 .qas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:2px 16px}
 .qas::-webkit-scrollbar{display:none}
+.qh{font-size:12px;font-weight:600;letter-spacing:.4px;color:var(--faint);padding:0 2px 8px}
 .qa{flex:none;display:flex;align-items:center;gap:9px;padding:9px 10px 9px 12px;border-radius:18px;text-align:start;border:1px solid rgba(var(--acc-rgb),.5);background:linear-gradient(180deg,rgba(var(--acc-rgb),.22),rgba(var(--acc-rgb),.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 18px rgba(var(--acc-rgb),.12)}
 .qa .pl{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:600;flex:none}
 .qa .ico{width:26px;height:26px} .qa .ico svg{width:20px;height:20px}
@@ -171,11 +174,11 @@ svg.s{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.3;stro
 .yr-sum div span{font-size:12px;color:var(--muted)} .yr-sum b{display:block;font-size:19px;font-weight:600}
 .bars{display:flex;align-items:flex-end;gap:5px;height:110px}
 .bars button{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;background:none;border:0;padding:0;gap:5px;min-width:0}
-.bars button i{display:block;border-radius:7px 7px 4px 4px;background:rgba(255,255,255,.15);min-height:3px;transform-origin:50% 100%}
+.bars button i{display:block;border-radius:7px 7px 4px 4px;background:rgba(var(--acc-rgb),.38);min-height:3px;transform-origin:50% 100%}
 .bars.grow button i{animation:grow .8s var(--spring) both;animation-delay:calc(var(--i,0) * 35ms)}
 @keyframes grow{from{transform:scaleY(0)}}
 .bars button.sel i{background:linear-gradient(180deg,var(--accent-2),var(--accent));box-shadow:0 0 16px rgba(var(--acc-rgb),.45)}
-.bars button.empty i{background:rgba(255,255,255,.05)}
+.bars button.empty i{background:rgba(var(--acc-rgb),.12)}
 .bars button span{font-size:10px;color:var(--faint);text-align:center;white-space:nowrap}
 .bars button.sel span{color:var(--text);font-weight:600}
 .bars-v{display:flex;gap:5px;margin-bottom:4px} .bars-v span{flex:1;font-size:9.5px;color:var(--faint);text-align:center;min-width:0;overflow:hidden}
@@ -201,6 +204,7 @@ select.field option{background:#1c1c1e}
 .chip.on .cd,.chip.top .cd{box-shadow:0 0 0 1.5px var(--on-accent)}
 .chip .x{opacity:.6;font-size:13px;margin-right:2px}
 .chip.auto{border-style:dashed}
+.chip.schip{padding:5px 13px 5px 9px;gap:6px} .chip.schip .ico{width:24px;height:24px} .chip.schip .ico svg{width:18px;height:18px}
 .chip small{font-size:11px;color:var(--faint)}
 
 /* תוצאות חיפוש */
@@ -231,12 +235,20 @@ select.field option{background:#1c1c1e}
 .sw-act.del{left:0;justify-content:flex-end;background:linear-gradient(90deg,rgba(255,69,58,.35),transparent);color:#ff6961}
 .item{position:relative;display:flex;align-items:center;gap:11px;padding:9px 6px;border-radius:16px;cursor:pointer;background:transparent;touch-action:pan-y}
 .item.drag{transition:none}
+.item{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.swrap.lift{z-index:10;overflow:visible;pointer-events:none}
+.swrap.lift .item{background:rgba(58,58,64,.96);box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);transform:scale(1.03);transition:transform .2s var(--bounce)}
+.swrap.flip{transition:transform .22s var(--spring)}
+body.reo{-webkit-user-select:none;user-select:none}
+body.reo .dc,body.reo .mc{transition:box-shadow .15s,transform .15s}
+.dc.drop,.mc.drop{box-shadow:inset 0 0 0 2px var(--accent);transform:scale(1.08);background:rgba(var(--acc-rgb),.18)}
 .item.back{transition:transform .45s var(--bounce)}
 .item:hover{background:rgba(255,255,255,.04)}
 .item .t{flex:1;min-width:0}
+.item > .cd{margin-inline:-9px -3px}
 .item .t .s{display:flex;align-items:center;gap:7px;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden}
 .item .t .s span{overflow:hidden;text-overflow:ellipsis}
-.item .t .d{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;padding-right:15px}
+.item .t .d{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .item .t .d .tg{color:var(--pink)}
 .item .a{text-align:end;flex:none}
 .item .a b{font-size:16px;font-weight:600;display:block}
@@ -316,10 +328,10 @@ select.field option{background:#1c1c1e}
 .cd-head .tt b.nm{font-size:21px;letter-spacing:-.3px}
 .ok{color:var(--cash)} .due{color:var(--warn)}
 .ftiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.ft{display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 4px 9px;border-radius:16px;border:1px solid var(--stroke);background:rgba(255,255,255,.04);min-width:0}
+.ft{display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 4px 9px;border-radius:16px;min-width:0;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,transparent),rgba(255,255,255,.03));transition:border-color .2s,box-shadow .2s}
 .ft .ico{width:28px;height:28px} .ft .ico svg{width:24px;height:24px}
-.ft span{font-size:11.5px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ft.on{border-color:var(--accent);background:rgba(var(--acc-rgb),.14)} .ft.on span{color:var(--text)}
+.ft span{font-size:11.5px;color:var(--text);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ft.on{border-color:#fff;box-shadow:inset 0 0 0 1px #fff}
 .card .h h2{white-space:nowrap}
 .srch-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
 .srch-btn svg{width:18px;height:18px}
@@ -393,6 +405,14 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
 .grab{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 8px}
 .sh-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
 .sh-top h2{font-size:17px;font-weight:600;margin:0}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 0 calc(var(--safe-b,0px) + 22px)}
+.mgrid button{padding:12px 6px 10px;border-radius:16px;border:1px solid var(--stroke);background:rgba(255,255,255,.04);display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--text);transition:transform .35s var(--bounce),background .2s}
+.mgrid button:active{transform:scale(.95);transition-duration:.08s}
+.mgrid button b{font-size:15px;font-weight:600} .mgrid button span{font-size:11.5px;color:var(--muted);min-height:14px}
+.mgrid button.cur{border-color:rgba(var(--acc-rgb),.55)}
+.mgrid button.on{background:linear-gradient(180deg,var(--accent-2),var(--accent));border-color:transparent;color:var(--on-accent)}
+.mgrid button.on span{color:rgba(255,255,255,.8)}
+.mgrid button:disabled{opacity:.3}
 .amt-wrap{display:flex;flex-direction:column;align-items:center;padding:10px 0 6px}
 .amt-wrap .ico{width:52px;height:52px} .amt-wrap .ico svg{width:44px;height:44px}
 .amt-in{display:flex;align-items:baseline;justify-content:center;gap:6px;padding:6px 0 0;direction:ltr}
@@ -420,7 +440,7 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
 .datepill svg{width:16px;height:16px;color:var(--accent)}
 .datepill input{position:absolute;inset:0;opacity:0;width:100%;height:100%;border:0;cursor:pointer}
 .datepill.changed{border-color:var(--accent);color:var(--accent)}
-.savebar{position:sticky;bottom:0;margin:22px -18px 0;padding:14px 18px calc(14px + var(--safe-b));display:flex;gap:10px;background:linear-gradient(180deg,transparent,rgba(22,22,24,.97) 30%)}
+.savebar{position:sticky;bottom:0;z-index:5;margin:22px -18px 0;padding:14px 18px calc(14px + var(--safe-b));display:flex;gap:10px;background:linear-gradient(180deg,transparent,rgba(22,22,24,.97) 30%)}
 .btn{flex:1;border:0;border-radius:18px;padding:16px;font-size:17px;font-weight:600}
 .btn.primary{background:linear-gradient(180deg,#ff4d85,#e01256);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 24px rgba(235,20,91,.3)}
 .btn.ghost{background:rgba(255,255,255,.09);border:1px solid var(--stroke)}
@@ -515,7 +535,7 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
     <div class="top">
       <div class="mpick">
         <button class="icon-btn float" id="mPrev" aria-label="חודש קודם" data-s="next"></button>
-        <b id="mName"></b>
+        <button class="mnb" id="mNameBtn" aria-label="בחירת חודש"><b id="mName"></b></button>
         <button class="icon-btn float" id="mNext" aria-label="חודש הבא" data-s="prev"></button>
       </div>
       <div class="tr">
@@ -541,7 +561,7 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
         <div class="ins-dots" id="insDots"></div>
       </div>
 
-      <div class="qas span" id="quick"></div>
+      <div class="qwrap span" id="quickWrap"><div class="qh">הזנה מהירה</div><div class="qas" id="quick"></div></div>
 
       <div class="card glass">
         <div class="h"><h2><span class="hi" data-f="pie"></span>לאן הלך הכסף</h2><span class="sub" id="catCount"></span></div>
@@ -551,18 +571,18 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
         </div>
       </div>
 
+      <div class="card glass">
+        <div class="h"><h2><span class="hi" data-f="chart"></span><span id="yTitle"></span></h2></div>
+        <div class="yr-sum"><div><span>סה״כ השנה</span><b id="yTotal"></b></div><div><span>ממוצע לחודש</span><b id="yAvg"></b></div></div>
+        <div class="bars-v" id="barsV"></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
       <div class="card glass" id="findCard">
         <div class="h"><h2><span class="hi" data-f="coins"></span>כמה הוצאתי על…</h2><button class="icon-btn float srch-btn" id="fqBtn" aria-label="חיפוש"></button></div>
         <div class="bigsearch" id="fqBox"><div><div class="search"><svg class="f" viewBox="0 0 24 24" data-p="search"></svg><input class="field" id="fq" type="search" placeholder="כמה הוצאתי על..." autocomplete="off" enterkeyhint="search"></div></div></div>
         <div class="ftiles" id="fqTiles"></div>
         <div class="find-res" id="fqRes"><div><div class="find-in" id="fqIn"></div></div></div>
-      </div>
-
-      <div class="card glass">
-        <div class="h"><h2><span class="hi" data-f="chart"></span><span id="yTitle"></span></h2><span class="sub">לחיצה על חודש תעבור אליו</span></div>
-        <div class="yr-sum"><div><span>סה״כ השנה</span><b id="yTotal"></b></div><div><span>ממוצע לחודש</span><b id="yAvg"></b></div></div>
-        <div class="bars-v" id="barsV"></div>
-        <div class="bars" id="bars"></div>
       </div>
 
       <div class="card glass" id="subsCard">
@@ -571,8 +591,8 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
         <div class="subs-sum" id="subsSum"></div>
       </div>
 
-      <div class="card glass span" id="recentCard">
-        <div class="h"><h2><span class="hi" data-f="clock"></span><span id="rTitle">הוצאות אחרונות</span></h2><button class="link" id="rAll">הכל ‹</button></div>
+      <div class="card glass span" id="recentCard" style="scroll-margin-top:calc(var(--safe-t) + 16px)">
+        <div class="h"><h2><span class="hi" data-f="clock"></span><span id="rTitle">הוצאות אחרונות</span></h2><button class="icon-btn float srch-btn" id="rAll" aria-label="לכל ההוצאות ביומן" data-f="cal"></button></div>
         <div id="recent"></div>
       </div>
     </div>
@@ -699,6 +719,20 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
       <button class="btn ghost" id="qMore">לשנות פרטים</button>
       <button class="btn primary" id="qAdd">הוסף</button>
     </div>
+  </div>
+</div>
+
+<!-- בחירת חודש -->
+<div class="sheet mini" id="msheet">
+  <div class="scrim" data-mclose></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="sh-top">
+      <button class="icon-btn float" id="pyPrev" aria-label="שנה קודמת" data-s="next"></button>
+      <h2 id="pyName"></h2>
+      <button class="icon-btn float" id="pyNext" aria-label="שנה הבאה" data-s="prev"></button>
+    </div>
+    <div class="mgrid" id="mGrid"></div>
   </div>
 </div>
 
@@ -1002,7 +1036,7 @@ const elapsed = p => { const t = todayStr(); if (p.from > t) return 0; return Ma
 /* ---------- בית ---------- */
 let ui = { insHold: 0, month: curYM(), mode: 'cal', cal: 'week', calAnchor: null, sel: null, catsAll: false, fq: '', anim: true, per: 'month', pOff: 0, openCat: null, edit: null };
 let view = '', recentSeen = false;
-function render(){ renderHome(); if (view === 'history') renderHistory(); if (view === 'cats') renderCats(); }
+function render(){ if (reo) { reo.dirty = true; return; } renderHome(); if (view === 'history') renderHistory(); if (view === 'cats') renderCats(); }
 const cashSum = rs => sum(rs.filter(r => r.payment === 'מזומן'));
 
 function renderHome(){
@@ -1108,7 +1142,7 @@ let quick = [];
 function renderQuick(anim){
   quick = ui.month === curYM() ? quickList() : [];
   $('#quick').innerHTML = quick.map((x, i) => `<button class="qa" data-quick="${i}">${icon(x.store, x.cat)}<div><b>${esc(x.store)}</b><span>${fmt(x.amount)}${x.details ? ' · ' + esc(x.details) : ''}</span></div><span class="pl">+</span></button>`).join('');
-  $('#quick').classList.toggle('hide', !quick.length);
+  $('#quickWrap').classList.toggle('hide', !quick.length);
   if (anim) stagger($('#quick'));
 }
 
@@ -1132,10 +1166,13 @@ function renderInsights(rows, k, isCur, dayN, anim){
   if (free > 0) out.push({ i: 'calX', c: 'var(--accent)', t: `<b>${free}</b> ${free === 1 ? 'יום' : 'ימים'} בלי הוצאות ${isCur ? 'החודש עד עכשיו' : 'בחודש הזה'}` });
   const big = [...mRows].sort((a, b) => b.amount - a.amount)[0];
   if (big) out.push({ i: 'bolt', c: '#bf5af2', t: `ההוצאה הגדולה: <b>${esc(big.store || big.details)}</b> ${fmt0(big.amount)}, ${dayLabel(big.date)}` });
-  $('#insights').innerHTML = out.map(x => `<div class="in" style="--c:${x.c}"><span class="ii">${svgF(x.i)}</span><p>${x.t}</p></div>`).join('');
+  const card = (x, i, cl) => `<div class="in${cl ? ' cl' : ''}" data-i="${i}" style="--c:${x.c}"><span class="ii">${svgF(x.i)}</span><p>${x.t}</p></div>`;
+  const n = out.length;
+  // לופ: עותק של האחרונה לפני הראשונה ושל הראשונה אחרי האחרונה, כדי שתמיד יהיה שכן מכל צד
+  $('#insights').innerHTML = (n > 1 ? card(out[n - 1], n - 1, 1) : '') + out.map((x, i) => card(x, i)).join('') + (n > 1 ? card(out[0], 0, 1) : '');
   $('#insDots').innerHTML = out.length > 1 ? out.map(() => '<i></i>').join('') : '';
   $('#insWrap').classList.toggle('hide', !out.length);
-  $('#insights').scrollLeft = 0; insDot();
+  insGo(n > 1 ? 1 : 0); insDot();
   if (anim) stagger($('#insights'));
 }
 const midX = e => { const b = e.getBoundingClientRect(); return b.left + b.width / 2; };
@@ -1145,7 +1182,14 @@ function insIdx(){
   kids.forEach((k, i) => { const dd = Math.abs(midX(k) - c); if (dd < best) { best = dd; cur = i; } });
   return cur;
 }
-function insDot(){ const i = insIdx(); $$('#insDots i').forEach((d, j) => d.classList.toggle('on', j === i)); [...$('#insights').children].forEach((k, j) => k.classList.toggle('on', j === i));
+function insGo(i, smooth){ const el = $('#insights'), k = el.children[i]; if (k) el.scrollBy({ left: midX(k) - midX(el), behavior: smooth ? 'smooth' : 'instant' }); }
+// כשנוחתים על עותק, קופצים בלי אנימציה לכרטיס האמיתי שזהה לו
+function insWrap(){
+  const el = $('#insights'), kids = [...el.children], i = insIdx();
+  if (kids.length < 3 || !kids[i]?.classList.contains('cl')) return;
+  insGo(i === 0 ? kids.length - 2 : 1); insDot();
+}
+function insDot(){ const kids = [...$('#insights').children], i = insIdx(), ri = +(kids[i]?.dataset.i || 0); $$('#insDots i').forEach((d, j) => d.classList.toggle('on', j === ri)); kids.forEach((k, j) => k.classList.toggle('on', j === i));
 }
 
 /* קצב: מצטבר לפי יום מול החודש הקודם, בריבוע קטן */
@@ -1248,13 +1292,13 @@ function itemHtml(r){
   if (!extra.includes(SASHA) && isSasha(r)) extra.push(SASHA);
   return `<div class="swrap"><div class="sw-act rep">${svgF('repeat')}שוב היום</div><div class="sw-act del">מחק${svgF('trash')}</div>
     <div class="item" data-ref="${esc(refOf(r))}">${icon(r.store, r.category)}
-    <div class="t"><div class="s">${cdot(r.category)}<span>${esc(title)}</span></div>
+    ${cdot(r.category)}<div class="t"><div class="s"><span>${esc(title)}</span></div>
       <div class="d">${esc(r.category || 'ללא קטגוריה')}${extra.length ? ' · <span class="tg">' + extra.map(esc).join(', ') + '</span>' : ''}${det ? ' · ' + esc(det) : ''}${r.pending ? ' · <span class="pend">ממתין</span>' : ''}</div></div>
     <div class="a"><b>${fmt(r.amount)}</b>${r.payment === 'מזומן' ? '<span class="cashtag">מזומן</span>' : ''}</div></div></div>`;
 }
 function groupHtml(rows){
   const by = []; rows.forEach(r => { const g = by[by.length - 1]; g && g.d === r.date ? g.rs.push(r) : by.push({ d: r.date, rs: [r] }); });
-  return by.map(g => `<div class="daygrp"><div class="dayh"><span class="dnum ${dayDiff(g.d) === 0 ? 'today' : ''}">${D(g.d).getDate()}</span><span class="dn">${dayLabel(g.d)}</span><span>${fmt(sum(g.rs))}</span></div>` + g.rs.map(itemHtml).join('') + '</div>').join('');
+  return by.map(g => `<div class="daygrp" data-dgrp="${g.d}"><div class="dayh"><span class="dnum ${dayDiff(g.d) === 0 ? 'today' : ''}">${D(g.d).getDate()}</span><span class="dn">${dayLabel(g.d)}</span><span>${fmt(sum(g.rs))}</span></div>` + g.rs.map(itemHtml).join('') + '</div>').join('');
 }
 
 /* ---------- יומן ---------- */
@@ -1297,6 +1341,7 @@ function renderCal(anim){
   if (ui.cal === 'year') { dv.classList.add('hide'); return; }
   dv.classList.remove('hide');
   const dr = rows.filter(r => r.date === ui.sel);
+  dv.dataset.dgrp = ui.sel;
   dv.innerHTML = `<div class="h"><h2><span class="hi">${svgF('cal')}</span>${dayLabel(ui.sel)}</h2><span class="sub">${dr.length ? fmt(sum(dr)) : ''}</span></div>` + (dr.length ? dr.map(itemHtml).join('') : '<div class="empty">אין הוצאות ביום הזה</div>');
   stagger(dv);
 }
@@ -1427,7 +1472,7 @@ function catDetail(c, p, rows){
   const ms = [...Array(lastM + 1)].map((_, i) => y + '-' + pad(i + 1)), vs = ms.map(m => sum(rows.filter(r => ym(r.date) === m && inCat(r, c)))), mx = Math.max(...vs, 1);
   h += sec('chart', 'לפי חודשים ב־' + y, `<div class="bars-v">${vs.map(v => `<span>${v ? short(v) : ''}</span>`).join('')}</div><div class="bars sm grow">${ms.map((m, i) => `<button class="${ui.per === 'month' && p.from.slice(0, 7) === m ? 'sel' : ''} ${vs[i] ? '' : 'empty'}" data-cmonth="${m}"><i style="height:${Math.max(vs[i] / mx * 100, 3)}%;--i:${i}${vs[i] ? ';background:' + col : ''}"></i><span>${MONTHS[i].slice(0, 3)}</span></button>`).join('')}</div>`);
   // ההוצאות עצמן
-  if (rs.length) h += sec('list', 'ההוצאות', rs.slice(0, 8).map(itemHtml).join('') + (rs.length > 8 ? `<button class="link" data-lcatall="${esc(c)}" style="margin-top:8px">לכל ${rs.length} ההוצאות ‹</button>` : ''));
+  if (rs.length) h += sec('list', 'ההוצאות', groupHtml(rs.slice(0, 8)) + (rs.length > 8 ? `<button class="link" data-lcatall="${esc(c)}" style="margin-top:8px">לכל ${rs.length} ההוצאות ‹</button>` : ''));
   return h + '</div>';
 }
 
@@ -1436,7 +1481,7 @@ function renderFind(){
   const q = norm(ui.fq), k = curYM(), yr = k.slice(0, 4), rows = allRows();
   const cnt = {}; rows.filter(r => r.date.slice(0, 4) === yr).forEach(r => { [r.store, r.details].forEach(t => { if (t && t.length < 24) cnt[t] = (cnt[t] || 0) + 1; }); });
   const top = Object.entries(cnt).filter(([, n]) => n >= 4).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([t]) => t);
-  $('#fqTiles').innerHTML = top.slice(0, 8).map(t => { const r = rows.find(x => x.store === t || x.details === t); return `<button class="ft ${norm(t) === q ? 'on' : ''}" data-fq="${esc(t)}">${icon(r && r.store === t ? t : '', r && r.category)}<span>${esc(t)}</span></button>`; }).join('');
+  $('#fqTiles').innerHTML = top.slice(0, 8).map(t => { const r = rows.find(x => x.store === t || x.details === t); return `<button class="ft ${norm(t) === q ? 'on' : ''}" style="--c:${catColor(r && r.category)}" data-fq="${esc(t)}">${icon(r && r.store === t ? t : '', r && r.category)}<span>${esc(t)}</span></button>`; }).join('');
   const box = $('#fqRes');
   if (!q) { box.classList.remove('on'); return; }
   const hit = r => norm(r.store + ' ' + r.details + ' ' + r.category).includes(q);
@@ -1534,7 +1579,7 @@ function storeSugg(){
   if (q) list = list.filter(([k]) => norm(k).includes(q) && norm(k) !== q);
   const sc = ([k, s]) => s.recent * 3 + s.n + (hours[k] || []).filter(v => Math.abs(v - h) <= 1.5).length * 6;
   list.sort((a, b) => sc(b) - sc(a));
-  $('#storeSugg').innerHTML = list.slice(0, 10).map(([k]) => `<button class="chip" data-store="${esc(k)}">${esc(k)}</button>`).join('');
+  $('#storeSugg').innerHTML = list.slice(0, 10).map(([k]) => `<button class="chip schip" data-store="${esc(k)}">${icon(k, st[k].cat)}${esc(k)}</button>`).join('');
 }
 function detSugg(){
   const s = getStats().st[$('#fStore').value.trim()], q = norm($('#fDetails').value);
@@ -1780,10 +1825,10 @@ $('#fqBtn').addEventListener('click', () => {
 // חץ שמלווה בדף הבית ומוביל להוצאות אחרונות
 const jump = $('#jump');
 new IntersectionObserver(es => { recentSeen = es[0].isIntersecting; jumpPaint(); }, { rootMargin: '0px 0px -80px 0px' }).observe($('#recentCard'));
-function jumpPaint(){ $('#jump').classList.toggle('off', view !== 'home' || recentSeen || scrollY < 120); }
+function jumpPaint(){ $('#jump').classList.toggle('off', view !== 'home' || recentSeen); }
 addEventListener('scroll', jumpPaint, { passive: true });
 jump.addEventListener('click', () => $('#recentCard').scrollIntoView({ behavior: 'smooth', block: 'start' }));
-$('#insights').addEventListener('scroll', () => { cancelAnimationFrame(insDot.r); insDot.r = requestAnimationFrame(insDot); }, { passive: true });
+$('#insights').addEventListener('scroll', () => { cancelAnimationFrame(insDot.r); insDot.r = requestAnimationFrame(insDot); clearTimeout(insWrap.t); insWrap.t = setTimeout(insWrap, 160); }, { passive: true });
 $('#subSave').addEventListener('click', () => {
   const x = readSub(); if (!x.name) { toast('חסר שם'); $('#subName').focus(); return; }
   const i = subs.findIndex(y => y.id === x.id); i < 0 ? subs.push(x) : (subs[i] = x);
@@ -1804,8 +1849,7 @@ setInterval(() => {
   const el = $('#insights');
   if (view !== 'home' || document.hidden || Date.now() < ui.insHold || document.body.classList.contains('lock') || el.scrollWidth <= el.clientWidth + 4) return;
   const kids = [...el.children]; if (kids.length < 2) return;
-  const target = kids[insIdx() + 1] || kids[0];
-  el.scrollBy({ left: midX(target) - midX(el), behavior: 'smooth' });
+  insGo(Math.min(insIdx() + 1, kids.length - 1), true);
 }, 4000);
 $('#qAdd').addEventListener('click', () => {
   const a = parseFloat($('#qAmt').value); if (!(a > 0)) { toast('חסר סכום'); return; }
@@ -1835,6 +1879,25 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#ss
 $('#mPrev').addEventListener('click', () => { ui.month = ymAdd(ui.month, -1); ui.anim = true; renderHome(); });
 $('#mNext').addEventListener('click', () => { if (ui.month < curYM()) { ui.month = ymAdd(ui.month, 1); ui.anim = true; renderHome(); } });
 $('#rAll').addEventListener('click', () => openList({ month: ui.month }));
+let pickY = 0;
+function paintPick(){
+  const rows = allRows(), cur = curYM(), cy = +cur.slice(0, 4);
+  const minY = Math.min(cy, ...rows.map(r => +r.date.slice(0, 4)));
+  $('#pyName').textContent = pickY;
+  $('#pyPrev').disabled = pickY <= minY; $('#pyNext').disabled = pickY >= cy;
+  $('#mGrid').innerHTML = MONTHS.map((m, i) => {
+    const k = pickY + '-' + pad(i + 1), t = sum(rows.filter(r => ym(r.date) === k));
+    return `<button data-pm="${k}" class="${k === ui.month ? 'on' : ''} ${k === cur ? 'cur' : ''}" ${k > cur ? 'disabled' : ''}><b>${m}</b><span>${t ? short(t) : ''}</span></button>`;
+  }).join('');
+}
+$('#mNameBtn').addEventListener('click', () => { pickY = +ui.month.slice(0, 4); paintPick(); openSheet($('#msheet')); });
+$('#pyPrev').addEventListener('click', () => { pickY--; paintPick(); });
+$('#pyNext').addEventListener('click', () => { pickY++; paintPick(); });
+$('#msheet').addEventListener('click', e => {
+  if (e.target.closest('[data-mclose]')) return closeSheet($('#msheet'));
+  const b = e.target.closest('[data-pm]'); if (!b) return;
+  ui.month = b.dataset.pm; ui.anim = true; renderHome(); closeSheet($('#msheet'));
+});
 $('#fq').addEventListener('input', e => { ui.fq = e.target.value; renderFind(); });
 $('#cPrev').addEventListener('click', () => calShift(-1));
 $('#cNext').addEventListener('click', () => calShift(1));
@@ -1858,6 +1921,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { if
   });
   document.addEventListener('pointermove', e => {
     if (!it || e.pointerId !== id) return;
+    if (reo) { it = null; return; }
     const mx = e.clientX - x0, my = e.clientY - y0;
     if (!on) { if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.3) { on = true; it.classList.add('drag'); it.classList.remove('back'); try { it.setPointerCapture(id); } catch (er) {} } else if (Math.abs(my) > 10) { it = null; return; } else return; }
     dx = mx; const r = dx > 0 ? Math.min(dx, 140 + (dx - 140) * .3) : Math.max(dx, -140 + (dx + 140) * .3);
@@ -1876,13 +1940,152 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { if
   document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
 })();
 
+/* לחיצה ארוכה על הוצאה וגרירה: שינוי הסדר באותו יום, או העברה ליום אחר (גם על יום בלוח) */
+let reo = null;
+const sheetOfDay = day => MONTHS[+day.slice(5, 7) - 1] + ' ' + day.slice(2, 4);
+const rowOfItem = i => allRows().find(x => refOf(x) === i.dataset.ref);
+const grpRows = g => [...g.querySelectorAll('.swrap > .item')].map(rowOfItem).filter(x => x && !x.pending);
+(() => {
+  let timer = null, cand = null, sx = 0, sy = 0, px = 0, py = 0, raf = 0;
+  const cancelHold = () => { clearTimeout(timer); timer = null; cand = null; };
+  document.addEventListener('pointerdown', e => {
+    const it = e.target.closest('.swrap > .item'); if (!it || e.button || reo) return;
+    const grp = it.closest('[data-dgrp]'); if (!grp) return;
+    cand = { it, grp, id: e.pointerId }; sx = px = e.clientX; sy = py = e.clientY;
+    clearTimeout(timer); timer = setTimeout(startDrag, 420);
+  });
+  function startDrag(){
+    const { it, grp } = cand; cand = null; timer = null;
+    const r = rowOfItem(it);
+    if (!r) return;
+    if (r.pending) { toast('אפשר להזיז רק הוצאה שכבר נשמרה'); return; }
+    if (!navigator.onLine) { toast('הזזה אפשרית רק עם חיבור'); return; }
+    const w = it.parentElement, rect = w.getBoundingClientRect();
+    reo = { r, w, root: grp.closest('#recent,#lList,#dayView,.cdet') || grp, off: py - rect.top, ty: 0, over: null,
+      before: JSON.stringify(grpRows(grp).map(refOf)) };
+    swiped = Date.now() + 1e6;
+    w.classList.add('lift'); document.body.classList.add('reo');
+    navigator.vibrate?.(12);
+    loop();
+  }
+  function place(){
+    const w = reo.w, nat = w.getBoundingClientRect().top - reo.ty;
+    reo.ty = py - reo.off - nat; w.style.transform = `translateY(${reo.ty}px)`;
+  }
+  function flipMove(fn){
+    const els = [...reo.root.querySelectorAll('.swrap,.dayh')].filter(x => x !== reo.w), tops = els.map(x => x.getBoundingClientRect().top);
+    fn();
+    els.forEach((x, i) => { const d = tops[i] - x.getBoundingClientRect().top; if (!d) return;
+      x.classList.remove('flip'); x.style.transform = `translateY(${d}px)`; void x.offsetWidth; x.classList.add('flip'); x.style.transform = ''; });
+  }
+  function target(){
+    const w = reo.w, el = document.elementFromPoint(px, py);
+    const cell = el && el.closest('.dc[data-day],.mc[data-day]');
+    if (reo.over !== cell) { reo.over?.classList.remove('drop'); reo.over = cell; cell?.classList.add('drop'); }
+    if (cell || !el || !reo.root.contains(el)) return;
+    const t = el.closest('.swrap'), h = el.closest('.dayh');
+    if (t && t !== w) {
+      const b = t.getBoundingClientRect(), mid = b.top + b.height / 2, sameG = t.parentElement === w.parentElement;
+      const after = w.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING;
+      if (sameG ? (after && py > mid) : py > mid) { if (t.nextSibling !== w) flipMove(() => t.after(w)); }
+      else if (sameG ? (!after && py < mid) : py <= mid) { if (t.previousSibling !== w) flipMove(() => t.before(w)); }
+    } else if (h && h.parentElement !== w.parentElement) {
+      const b = h.getBoundingClientRect();
+      if (py > b.top + b.height / 2 && h.nextSibling !== w) flipMove(() => h.after(w));
+    }
+  }
+  function loop(){
+    if (!reo) return;
+    const top = 90, bot = innerHeight - 130;
+    const v = py < top ? -(top - py) / 5 : py > bot ? (py - bot) / 5 : 0;
+    if (v) { scrollBy(0, v); place(); target(); place(); }
+    raf = requestAnimationFrame(loop);
+  }
+  document.addEventListener('pointermove', e => {
+    if (cand && e.pointerId === cand.id && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) cancelHold();
+    if (cand || reo) { px = e.clientX; py = e.clientY; }
+    if (reo) { place(); target(); place(); }
+  });
+  document.addEventListener('touchmove', e => { if (reo) e.preventDefault(); }, { passive: false });
+  document.addEventListener('contextmenu', e => { if (reo || cand) e.preventDefault(); });
+  const end = () => {
+    if (cand) cancelHold();
+    if (!reo) return;
+    cancelAnimationFrame(raf);
+    const { w, r, over } = reo;
+    let day, list;
+    if (over) { day = over.dataset.day; list = [r, ...allRows().filter(x => x.date === day && !x.pending && x !== r)]; }
+    else { const g = w.closest('[data-dgrp]'); day = g.dataset.dgrp; list = grpRows(g); }
+    const unchanged = day === r.date && JSON.stringify(list.map(refOf)) === reo.before;
+    over?.classList.remove('drop'); w.classList.remove('lift'); w.style.transform = '';
+    document.body.classList.remove('reo'); reo = null; swiped = Date.now();
+    if (unchanged) { render(); return; }
+    arrange(r, day, list);
+  };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+})();
+async function arrange(r, day, list){
+  const old = { ...r, ref: { ...r.ref } }, moved = day !== r.date, order = list.map(x => ({ ...x.ref }));
+  // עדכון מיידי במסך, כמו שהשרת יעשה
+  const tSheet = sheetOfDay(day);
+  if (moved) {
+    if (r.ref.sheet !== tSheet) {
+      db.rows.forEach(x => { if (x !== r && x.ref.sheet === old.ref.sheet && x.ref.row > old.ref.row) x.ref.row--; });
+      r.ref = { sheet: tSheet, row: Math.max(4, ...db.rows.filter(x => x !== r && x.ref.sheet === tSheet).map(x => x.ref.row)) + 1 };
+    }
+    r.date = day;
+  }
+  const slots = list.map(x => x.ref.row).sort((a, b) => b - a);
+  list.forEach((x, i) => x.ref = { sheet: tSheet, row: slots[i] });
+  stats = null; render();
+  try {
+    await api('arrange', { day, move: moved ? old.ref : null, order });
+    if (moved) {
+      const cur = curYM(), was = ym(old.date) === cur, now = ym(day) === cur;
+      if (old.payment === 'מזומן' && was !== now) await adjustWallet(was ? old.amount : -old.amount);
+      if (old.payment === BIT && was !== now) await adjustBit(was ? old.amount : -old.amount);
+    }
+    toast(moved ? 'הועבר ליום ' + D(day).getDate() + '.' + (D(day).getMonth() + 1) + ' ✓' : 'הסדר עודכן ✓');
+  } catch (e) { toast('שגיאה בהזזה: ' + e.message); }
+  refresh();
+}
+
+/* גרירת גיליון פתוח למטה סוגרת אותו */
+(() => {
+  let pn = null, y0 = 0, x0 = 0, dy = 0, on = false, t0 = 0;
+  document.addEventListener('touchstart', e => {
+    const p = e.target.closest('.sheet.show .panel'); pn = null;
+    if (!p || p.scrollTop > 0 || e.touches.length > 1) return;
+    pn = p; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; dy = 0; on = false; t0 = Date.now();
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!pn) return;
+    const my = e.touches[0].clientY - y0, mx = e.touches[0].clientX - x0;
+    if (!on) {
+      if (my > 8 && my > Math.abs(mx) * 1.2 && pn.scrollTop <= 0) { on = true; pn.style.transition = 'none'; document.activeElement?.blur(); }
+      else if (Math.abs(my) > 8 || Math.abs(mx) > 8) { pn = null; return; }
+      else return;
+    }
+    e.preventDefault();
+    dy = Math.max(0, my); pn.style.transform = `translateY(${dy}px)`;
+    const sc = pn.parentElement.querySelector('.scrim'); if (sc) { sc.style.transition = 'none'; sc.style.opacity = Math.max(0, 1 - dy / 500); }
+  }, { passive: false });
+  const end = () => {
+    if (!pn) return; const p = pn; pn = null; if (!on) return;
+    const sh = p.closest('.sheet'), sc = sh.querySelector('.scrim'), fast = dy / Math.max(Date.now() - t0, 1) > 0.5;
+    p.style.transition = ''; if (sc) { sc.style.transition = ''; sc.style.opacity = ''; }
+    requestAnimationFrame(() => { p.style.transform = ''; if (dy > 120 || (fast && dy > 40)) closeSheet(sh); });
+  };
+  document.addEventListener('touchend', end); document.addEventListener('touchcancel', end);
+})();
+
 /* משיכה למטה לרענון (במגע) */
 (() => {
   const ptr = $('#ptr'); let y0 = null, d = 0;
   ptr.innerHTML = svgF('sync');
   document.addEventListener('touchstart', e => { y0 = window.scrollY <= 0 && !document.body.classList.contains('lock') ? e.touches[0].clientY : null; d = 0; }, { passive: true });
   document.addEventListener('touchmove', e => {
-    if (y0 === null) return; d = e.touches[0].clientY - y0; if (d <= 0) { ptr.style.opacity = 0; return; }
+    if (y0 === null) return; if (reo) { y0 = null; ptr.style.opacity = 0; return; } d = e.touches[0].clientY - y0; if (d <= 0) { ptr.style.opacity = 0; return; }
     const p = Math.min(d / 80, 1); ptr.style.opacity = p; ptr.style.transform = `translateY(${-50 + 60 * p}px) rotate(${d * 3}deg)`;
   }, { passive: true });
   document.addEventListener('touchend', async () => {

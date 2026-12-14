@@ -1,5 +1,5 @@
 // שומר את קבצי האפליקציה כדי שתיפתח גם בלי קליטה. בקשות לשרת של גוגל (הנתונים) לא נשמרות.
-const CACHE = 'expenses-v8';
+const CACHE = 'expenses-v9';
 const FONTS = 'expenses-fonts-v1';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });

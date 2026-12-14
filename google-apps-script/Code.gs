@@ -48,6 +48,7 @@ function route_(req) {
     case 'setWallet': return setWallet_(req.amount);
     case 'setSubs':   return setSubs_(req.subs || []);
     case 'setBit':    return setBit_(req.amount);
+    case 'arrange':   return arrange_(req);
     default: throw new Error('פעולה לא מוכרת');
   }
 }
@@ -164,6 +165,56 @@ function deleteRow_(ref) {
   sh.getRange(last, 2, 1, 8).clearContent();
   sh.getRange(last, 10).setValue(false);
   sh.getRange(last, 13, 1, 2).clearContent();
+  return { ok: true };
+}
+
+/* שינוי סדר בתוך יום והעברה ליום אחר (גרירה באפליקציה).
+   order: השורות של היום, מלמעלה למטה כמו שהן מוצגות (החדשה למעלה = השורה הגבוהה בגיליון).
+   move: השורה שעברה מיום אחר, אם יש. השורות רק מחליפות ביניהן תוכן. K ו-L לא זזים */
+function readRow_(sh, row) {
+  var main = sh.getRange(row, 2, 1, 9).getValues()[0];
+  main[0] = sh.getRange(row, 2).getDisplayValue();
+  return { main: main, side: sh.getRange(row, 13, 1, 2).getValues()[0] };
+}
+function putRow_(sh, row, v) {
+  sh.getRange(row, 2).setNumberFormat('@');
+  sh.getRange(row, 2, 1, 9).setValues([v.main]);
+  sh.getRange(row, 13, 1, 2).setValues([v.side]);
+}
+function arrange_(req) {
+  var parts = String(req.day || '').split('-'), m = Number(parts[1]), d = Number(parts[2]);
+  if (!m || !d) throw new Error('תאריך לא תקין');
+  var target = sheetName_(m), dayTxt = d + '.' + m, dow = DAYS[new Date(req.day + 'T12:00:00').getDay()];
+  var same = function (a, b) { return a.sheet === b.sheet && a.row === b.row; };
+  var order = (req.order || []).map(function (r) { return { sheet: String(r.sheet), row: Number(r.row) }; });
+  var check = function (sh, row) { if (!sh || row < FIRST_ROW || row > lastDataRow_(sh)) throw new Error('השורה לא נמצאה, כדאי לרענן'); };
+  if (req.move) {
+    var mv = { sheet: String(req.move.sheet), row: Number(req.move.row) }, src = ss_().getSheetByName(mv.sheet);
+    check(src, mv.row);
+    if (mv.sheet === target) {
+      src.getRange(mv.row, 2).setNumberFormat('@');
+      src.getRange(mv.row, 2, 1, 2).setValues([[dayTxt, dow]]);
+    } else {                                                // לחודש אחר: מוחקים שם ומוסיפים בסוף החודש החדש
+      var v = readRow_(src, mv.row);
+      v.main[0] = dayTxt; v.main[1] = dow;
+      deleteRow_(mv);
+      var dst = getOrCreateMonth_(m), nr = lastDataRow_(dst) + 1;
+      putRow_(dst, nr, v);
+      order = order.map(function (r) { return same(r, mv) ? { sheet: target, row: nr } : r; });
+    }
+  }
+  if (order.length < 2) return { ok: true };
+  var sh = ss_().getSheetByName(target);
+  var vals = order.map(function (r) {
+    if (r.sheet !== target) throw new Error('השורות לא באותו חודש');
+    check(sh, r.row);
+    var v = readRow_(sh, r.row);
+    if (parseInt(v.main[0], 10) !== d) throw new Error('הנתונים השתנו, כדאי לרענן');
+    return v;
+  });
+  var slots = order.map(function (r) { return r.row; }).sort(function (a, b) { return b - a; });
+  for (var i = 1; i < slots.length; i++) if (slots[i] === slots[i - 1]) throw new Error('שורה כפולה');
+  slots.forEach(function (row, i) { putRow_(sh, row, vals[i]); });
   return { ok: true };
 }
 
