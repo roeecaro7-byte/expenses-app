@@ -61,7 +61,7 @@ svg.s{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.3;stro
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 2px 16px;min-height:44px}
 .top h1{font-size:32px;font-weight:700;margin:0;letter-spacing:-.5px}
 .top .tr{display:flex;gap:8px;align-items:center}
-.sync{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);border-radius:999px;padding:7px 12px}
+.sync{position:relative;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);border-radius:999px;padding:7px 12px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--cash);box-shadow:0 0 8px var(--cash)}
 .dot.off{background:var(--warn);box-shadow:0 0 8px var(--warn)} .dot.err{background:var(--danger);box-shadow:0 0 8px var(--danger)}
 .dot.busy{background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulse 1s infinite alternate}
@@ -85,7 +85,8 @@ svg.s{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.3;stro
 .mpick b{font-size:22px;font-weight:700;letter-spacing:-.4px;white-space:nowrap;display:inline-block}
 .mpick b.swap{animation:swap .4s var(--spring)}
 @keyframes swap{from{opacity:0;transform:translateY(8px)}}
-.icon-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;padding:0;flex:none;color:var(--text)}
+.icon-btn{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;padding:0;flex:none;color:var(--text)}
+.icon-btn::before,.sync::before{content:"";position:absolute;inset:-5px -4px}   /* אזור מגע של 44 פיקסלים בלי לשנות את הגודל שרואים */
 .icon-btn svg{width:18px;height:18px}
 .icon-btn:disabled{opacity:.25;cursor:default}
 
@@ -155,19 +156,27 @@ svg.s{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.3;stro
 
 /* עוגה */
 .donut-wrap{display:flex;align-items:center;gap:18px}
+/* קלפים מתקפלים בלשונית הקטגוריות */
+.fold-h{width:100%;background:none;border:0;padding:0;color:inherit;text-align:start;min-height:32px}
+.fold-h h2{flex:1}
+.fold-h .chev{width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 3px;flex:none;transition:transform .35s var(--spring)}
+.card.fold.shut .chev{transform:rotate(-135deg);margin-bottom:-3px}
+.card.fold.shut .h{margin-bottom:0}
+.card.fold.shut .fbody{display:none}
+#donutCard{margin:0 0 14px}
 .donut{position:relative;width:150px;height:150px;flex:none}
 .donut svg{width:100%;height:100%;transform:rotate(-90deg)}
 .donut circle{fill:none;stroke-width:4.4;transition:stroke-dasharray .9s var(--spring)}
 .donut .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .donut .c b{font-size:19px;font-weight:700} .donut .c span{font-size:11px;color:var(--muted)}
 .legend{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.lg{display:flex;align-items:center;gap:9px;padding:6px 6px;border-radius:11px;background:none;border:0;text-align:start;width:100%}
+.lg{display:flex;align-items:center;gap:9px;padding:6px 6px;min-height:42px;border-radius:11px;background:none;border:0;text-align:start;width:100%}
 .lg:hover{background:rgba(255,255,255,.06)}
 .lg .ico{width:22px;height:22px} .lg .ico svg{width:17px;height:17px}
 .lg .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;display:flex;align-items:center;gap:7px}
 .lg .p{font-size:12px;color:var(--faint);width:34px;text-align:end}
 .lg b{font-size:14px;font-weight:600;min-width:58px;text-align:end}
-.more{background:none;border:0;color:var(--accent);font-size:13px;padding:6px;align-self:flex-start}
+.more{background:none;border:0;color:var(--accent);font-size:13px;padding:12px 6px;align-self:flex-start}
 
 /* שנה */
 .yr-sum{display:flex;gap:18px;margin-bottom:14px}
@@ -181,7 +190,9 @@ svg.s{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.3;stro
 .bars button.empty i{background:rgba(var(--acc-rgb),.12)}
 .bars button span{font-size:10px;color:var(--faint);text-align:center;white-space:nowrap}
 .bars button.sel span{color:var(--text);font-weight:600}
-.bars-v{display:flex;gap:5px;margin-bottom:4px} .bars-v span{flex:1;font-size:9.5px;color:var(--faint);text-align:center;min-width:0;overflow:hidden}
+.bars{margin-top:18px} .bars button i{position:relative}
+.bars em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:3px;font-size:9.5px;font-style:normal;color:var(--faint);white-space:nowrap;letter-spacing:-.2px}
+.bars button.sel em{color:var(--text);font-weight:600}
 .bars.sm{height:80px}
 
 /* שדות */
@@ -252,6 +263,9 @@ body.reo .dc,body.reo .mc{transition:box-shadow .15s,transform .15s}
 .item .t .d .tg{color:var(--pink)}
 .item .a{text-align:end;flex:none}
 .item .a b{font-size:16px;font-weight:600;display:block}
+.paytag{font-size:10.5px;color:var(--muted);border:1px solid var(--stroke);border-radius:6px;padding:1px 5px;font-weight:600}
+.paytag.bit{color:#4fd1ff;border-color:rgba(79,209,255,.4)}
+.item.topup .a b{color:var(--muted);font-weight:500}
 .cashtag{font-size:10.5px;color:var(--cash);border:1px solid rgba(48,209,88,.4);border-radius:6px;padding:1px 5px;font-weight:600}
 .pend{font-size:10.5px;color:var(--warn);font-weight:600}
 .empty{text-align:center;color:var(--muted);padding:24px 10px;font-size:14px}
@@ -430,6 +444,15 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
 .catpick .field{flex:1}
 .tags{margin-top:10px}
 .row2{display:flex;gap:10px;align-items:stretch}
+.seg button:disabled{opacity:.3;cursor:default}
+.splitbtn{margin-top:10px}
+.split{margin-top:10px;padding:12px;border:1px solid var(--stroke);border-radius:var(--r-sm);background:rgba(255,255,255,.04)}
+.split-h{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
+.amt2{position:relative;flex:none;width:112px}
+.amt2 input{width:100%;padding-inline-start:28px}
+.amt2 span{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.split-sum{font-size:12.5px;color:var(--muted);margin-top:9px;min-height:16px}
+.split-sum.bad{color:var(--warn)}
 .row2 .seg{flex:1;padding:4px;transition:border-color .3s,background .3s}
 .row2 .seg button{padding:9px 8px;font-size:15px}
 .row2 .seg.ask{border-color:var(--warn);background:rgba(255,214,10,.08);animation:nudge .5s var(--bounce)}
@@ -519,9 +542,9 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
 <div id="setup" class="setup glass hide">
   <h1>ברוך הבא</h1>
   <div class="sub">מדביקים פעם אחת את כתובת החיבור ואת המפתח מגיליון ההגדרות. הם נשמרים רק במכשיר הזה.</div>
-  <label>כתובת החיבור (Web app URL)</label>
+  <label for="sUrl">כתובת החיבור (Web app URL)</label>
   <input class="field" id="sUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" dir="ltr">
-  <label>מפתח</label>
+  <label for="sKey">מפתח</label>
   <input class="field" id="sKey" type="password" autocomplete="off" dir="ltr">
   <button class="btn primary" id="sGo">התחבר</button>
   <div id="sErr" class="err"></div>
@@ -563,24 +586,9 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
 
       <div class="qwrap span" id="quickWrap"><div class="qh">הזנה מהירה</div><div class="qas" id="quick"></div></div>
 
-      <div class="card glass">
-        <div class="h"><h2><span class="hi" data-f="pie"></span>לאן הלך הכסף</h2><span class="sub" id="catCount"></span></div>
-        <div class="donut-wrap">
-          <div class="donut"><svg viewBox="0 0 42 42" id="donut"></svg><div class="c"><b id="dTotal"></b><span>סה״כ</span></div></div>
-          <div class="legend" id="legend"></div>
-        </div>
-      </div>
-
-      <div class="card glass">
-        <div class="h"><h2><span class="hi" data-f="chart"></span><span id="yTitle"></span></h2></div>
-        <div class="yr-sum"><div><span>סה״כ השנה</span><b id="yTotal"></b></div><div><span>ממוצע לחודש</span><b id="yAvg"></b></div></div>
-        <div class="bars-v" id="barsV"></div>
-        <div class="bars" id="bars"></div>
-      </div>
-
       <div class="card glass" id="findCard">
         <div class="h"><h2><span class="hi" data-f="coins"></span>כמה הוצאתי על…</h2><button class="icon-btn float srch-btn" id="fqBtn" aria-label="חיפוש"></button></div>
-        <div class="bigsearch" id="fqBox"><div><div class="search"><svg class="f" viewBox="0 0 24 24" data-p="search"></svg><input class="field" id="fq" type="search" placeholder="כמה הוצאתי על..." autocomplete="off" enterkeyhint="search"></div></div></div>
+        <div class="bigsearch" id="fqBox"><div><div class="search"><svg class="f" viewBox="0 0 24 24" data-p="search"></svg><input class="field" id="fq" type="search" aria-label="כמה הוצאתי על" placeholder="כמה הוצאתי על..." autocomplete="off" enterkeyhint="search"></div></div></div>
         <div class="ftiles" id="fqTiles"></div>
         <div class="find-res" id="fqRes"><div><div class="find-in" id="fqIn"></div></div></div>
       </div>
@@ -620,8 +628,8 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
 
     <div id="listView" class="hide">
       <div class="search"><svg class="f" viewBox="0 0 24 24" data-p="search"></svg>
-        <input class="field" id="lSearch" type="search" placeholder="חיפוש מקור, פירוט או קטגוריה" autocomplete="off"></div>
-      <div class="filters"><select class="field" id="lMonth"></select><select class="field" id="lCat"></select></div>
+        <input class="field" id="lSearch" type="search" aria-label="חיפוש" placeholder="חיפוש מקור, פירוט או קטגוריה" autocomplete="off"></div>
+      <div class="filters"><select class="field" id="lMonth" aria-label="חודש"></select><select class="field" id="lCat" aria-label="קטגוריה"></select></div>
       <div class="sumline glass"><b id="lSum"></b><span class="sub" id="lCount"></span></div>
       <div id="lList"></div>
     </div>
@@ -638,7 +646,21 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
       <div class="t"><b id="pTitle"></b><span id="pSum"></span></div>
       <button class="icon-btn float" id="pNext" aria-label="הבא" data-s="prev"></button>
     </div>
+    <div class="card glass fold" id="donutCard" data-foldkey="donut">
+      <button class="h fold-h" data-fold="donut" aria-expanded="true"><h2><span class="hi" data-f="pie"></span>לאן הלך הכסף</h2><span class="sub" id="catCount"></span><i class="chev"></i></button>
+      <div class="fbody"><div class="donut-wrap">
+        <div class="donut"><svg viewBox="0 0 42 42" id="donut"></svg><div class="c"><b id="dTotal"></b><span>סה״כ</span></div></div>
+        <div class="legend" id="legend"></div>
+      </div></div>
+    </div>
     <div class="cgrid" id="cgrid"></div>
+    <div class="card glass fold" id="yearCard" data-foldkey="year" style="margin-top:14px">
+      <button class="h fold-h" data-fold="year" aria-expanded="true"><h2><span class="hi" data-f="chart"></span><span id="yTitle"></span></h2><span class="sub" id="yHead"></span><i class="chev"></i></button>
+      <div class="fbody">
+        <div class="yr-sum"><div><span>סה״כ השנה</span><b id="yTotal"></b></div><div><span>ממוצע לחודש</span><b id="yAvg"></b></div></div>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
   </section>
 
   <!-- הגדרות -->
@@ -681,19 +703,19 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
     <div class="newsub" id="newSub"><button data-newsub="month">+ חיוב חודשי חדש</button><button data-newsub="year">+ מנוי שנתי חדש</button></div>
     <div class="amt-wrap">
       <div id="fIco"></div>
-      <div class="amt-in"><span>₪</span><input id="fAmount" inputmode="decimal" placeholder="0" autocomplete="off" enterkeyhint="next"></div>
+      <div class="amt-in"><span>₪</span><input id="fAmount" aria-label="סכום" inputmode="decimal" placeholder="0" autocomplete="off" enterkeyhint="next"></div>
     </div>
-    <div class="fl">מקור הוצאה</div>
+    <label class="fl" for="fStore">מקור הוצאה</label>
     <input class="field" type="text" id="fStore" placeholder="איפה, או למי?" autocomplete="off" enterkeyhint="next">
     <div class="chips scroll sugg" id="storeSugg"></div>
-    <div class="fl">פירוט</div>
+    <label class="fl" for="fDetails">פירוט</label>
     <input class="field" type="text" id="fDetails" placeholder="מה קנית?" autocomplete="off" enterkeyhint="next">
     <div class="chips scroll sugg" id="detSugg"></div>
     <div class="fl">קטגוריה</div>
     <div id="catBox"></div>
     <div class="chips sugg" id="catSugg"></div>
     <div id="mtypeRow" class="hide"><div class="fl">על מה במוזיקה</div><div class="chips" id="mtypeBox"></div></div>
-    <div id="gramRow" class="hide"><div class="fl">כמה גרם</div><input class="field" id="fGrams" inputmode="decimal" placeholder="למשל 5" autocomplete="off"></div>
+    <div id="gramRow" class="hide"><label class="fl" for="fGrams">כמה גרם</label><input class="field" id="fGrams" inputmode="decimal" placeholder="למשל 5" autocomplete="off"></div>
     <div class="chips tags" id="tagBox"></div>
     <div class="chips sugg" id="tagPick"></div>
     <div class="fl">תשלום ותאריך</div>
@@ -702,6 +724,15 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
       <label class="datepill" id="datePill"><svg class="f" viewBox="0 0 24 24" data-p="cal"></svg><span id="dateTxt"></span><input type="date" id="fDate" aria-label="שינוי תאריך"></label>
     </div>
     <div class="payhint" id="payHint"></div>
+    <button class="chip splitbtn" id="splitBtn">+ לפצל בין שני אמצעי תשלום</button>
+    <div class="split hide" id="splitRow">
+      <div class="split-h"><span>חלק שני של התשלום</span><button class="chip" id="splitOff">בלי פיצול</button></div>
+      <div class="row2">
+        <div class="seg" id="paySeg2"><span class="knob"></span><button data-pay2="אשראי">אשראי</button><button data-pay2="מזומן">מזומן</button><button data-pay2="ביט">ביט</button></div>
+        <div class="amt2"><span>₪</span><input class="field" id="fSplitAmt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="סכום החלק השני"></div>
+      </div>
+      <div class="split-sum" id="splitSum"></div>
+    </div>
     <div class="savebar">
       <button class="btn danger hide" id="fDelete">מחק</button>
       <button class="btn primary" id="fSave">שמור</button>
@@ -746,14 +777,14 @@ body.sheet-open .wrap{transform:scale(.93) translateY(calc(var(--safe-t) + 4px))
       <h2 id="subTitle">מנוי</h2>
       <span style="width:36px"></span>
     </div>
-    <div class="fl">שם</div>
+    <label class="fl" for="subName">שם</label>
     <input class="field" id="subName" placeholder="למשל Claude" autocomplete="off">
-    <div class="fl">סכום</div>
+    <label class="fl" for="subAmt">סכום</label>
     <input class="field" id="subAmt" inputmode="decimal" placeholder="₪" autocomplete="off">
     <div class="fl">תדירות</div>
     <div class="seg" id="subCycle"><span class="knob"></span><button data-cyc="month">חודשי</button><button data-cyc="year">שנתי</button></div>
-    <div id="subMonthRow"><div class="fl">באיזה יום בחודש מחויב (בשביל רישום אוטומטי)</div><input class="field" id="subDay" inputmode="numeric" placeholder="למשל 1" autocomplete="off"></div>
-    <div id="subYearRow"><div class="fl">עד מתי</div><input class="field" type="date" id="subEnd"></div>
+    <div id="subMonthRow"><label class="fl" for="subDay">באיזה יום בחודש מחויב (בשביל רישום אוטומטי)</label><input class="field" id="subDay" inputmode="numeric" placeholder="למשל 1" autocomplete="off"></div>
+    <div id="subYearRow"><label class="fl" for="subEnd">עד מתי</label><input class="field" type="date" id="subEnd"></div>
     <button class="btn ghost hide" id="subRec" style="width:100%;margin-top:16px">רשום את החיוב של החודש</button>
     <div class="savebar">
       <button class="btn danger" id="subDel">מחק</button>
@@ -969,17 +1000,18 @@ async function flush(){
   const items = queue.map(q => q.item);
   const j = await api('add', { items });
   const done = new Set(j.added || []);
-  // מזומן בארנק יורד לבד כשהוצאה במזומן מהחודש הנוכחי נשלחת
-  const cash = items.filter(it => done.has(it.id) && it.payment === 'מזומן' && ym(it.date) === curYM());
+  // מזומן בארנק ויתרה בביט מתעדכנים לבד כשהוצאה מהחודש הנוכחי נשלחת. טעינת ביט מוסיפה ליתרה
+  const sent = items.filter(it => done.has(it.id) && ym(it.date) === curYM());
   queue = queue.filter(q => !done.has(q.item.id));
   store.set('queue', queue);
-  if (cash.length) await adjustWallet(-sum(cash));
-  const bits = items.filter(it => done.has(it.id) && it.payment === BIT && ym(it.date) === curYM());
-  if (bits.length) await adjustBit(-sum(bits));
+  const cashD = sent.reduce((a, it) => a + paidBy(it, 'מזומן'), 0);
+  const bitD = sent.reduce((a, it) => a + (isTopup(it) ? it.amount : -paidBy(it, BIT)), 0);
+  if (cashD) await adjustWallet(-cashD);
+  if (bitD) await adjustBit(bitD);
 }
 async function adjustBit(delta){
   if (!delta || db.bit === null || db.bit === '' || db.bit === undefined || isNaN(Number(db.bit))) return;
-  db.bit = Math.round((Number(db.bit) + delta) * 100) / 100; store.set('cache', db);
+  db.bit = Math.max(0, r2(Number(db.bit) + delta)); store.set('cache', db);   // ביט לא יורד מתחת ל־0
   try { await api('setBit', { amount: db.bit }); } catch (e) {}
 }
 async function adjustWallet(delta){
@@ -997,9 +1029,10 @@ function setSync(s, msg){
 /* ---------- נתונים ---------- */
 let hidden = new Set();   // הוצאות שנמחקו ועוד אפשר לבטל
 const refOf = r => r.pending ? 'p:' + r.id : r.ref.sheet + '|' + r.ref.row;
-function allRows(){
-  const pend = queue.map(q => ({ ...q.item, pending: true }));
-  return [...db.rows, ...pend].filter(r => !hidden.has(refOf(r)))
+// בלי withTop: רק הוצאות. עם withTop: גם טעינות ביט, לרשימות שמציגים
+function allRows(withTop){
+  const pend = queue.map(q => isTopup(q.item) ? { ...q.item, pending: true, topup: q.item.amount, amount: 0 } : { ...q.item, pending: true });
+  return [...db.rows, ...pend].filter(r => !hidden.has(refOf(r)) && (withTop || !isTopup(r)))
     .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : (b.pending ? 1e6 : b.ref.row) - (a.pending ? 1e6 : a.ref.row));
 }
 let stats = null;
@@ -1037,7 +1070,34 @@ const elapsed = p => { const t = todayStr(); if (p.from > t) return 0; return Ma
 let ui = { insHold: 0, month: curYM(), mode: 'cal', cal: 'week', calAnchor: null, sel: null, catsAll: false, fq: '', anim: true, per: 'month', pOff: 0, openCat: null, edit: null };
 let view = '', recentSeen = false;
 function render(){ if (reo) { reo.dirty = true; return; } renderHome(); if (view === 'history') renderHistory(); if (view === 'cats') renderCats(); }
-const cashSum = rs => sum(rs.filter(r => r.payment === 'מזומן'));
+/* אמצעי תשלום: רגיל, מפוצל ("מזומן 50 + אשראי 30"), או טעינת ביט מהאשראי.
+   טעינת ביט היא העברה ולא הוצאה: בגיליון אין לה סכום בעמודות הכסף (הסכום כתוב בפירוט), ובאפליקציה היא לא נספרת בשום סכום */
+const TOPUP = 'טעינת ביט';
+const r2 = n => Math.round(n * 100) / 100;
+const isTopup = r => r.payment === TOPUP;
+const topupOf = r => { if (r.topup !== undefined) return r.topup; const m = String(r.details || '').match(/₪\s*([\d.,]+)/); return m ? parseFloat(m[1].replace(/,/g, '')) : 0; };
+function payParts(r){
+  if (isTopup(r)) return [];
+  if (Array.isArray(r.split) && r.split.length > 1) return r.split;
+  const p = String(r.payment || '');
+  if (p.includes('+')) {
+    const parts = p.split('+').map(x => { const m = x.trim().match(/^(.+?)\s+([\d.]+)$/); return m ? { pay: m[1], amount: +m[2] } : null; });
+    if (parts.every(Boolean)) return parts;
+  }
+  return [{ pay: p || 'אשראי', amount: r.amount }];
+}
+const paidBy = (r, m) => payParts(r).reduce((a, x) => a + (x.pay === m ? x.amount : 0), 0);
+const cashSum = rs => rs.reduce((a, r) => a + paidBy(r, 'מזומן'), 0);
+const bitKnown = () => db.bit !== null && db.bit !== undefined && db.bit !== '' && !isNaN(Number(db.bit));
+// כמה יש בביט כרגע, כולל הוצאות שעוד מחכות לשליחה
+function bitAvail(){
+  let b = Number(db.bit) || 0;
+  queue.forEach(({ item: it }) => { if (ym(it.date) !== curYM()) return; b += isTopup(it) ? it.amount : -paidBy(it, BIT); });
+  return Math.max(b, 0);
+}
+// אם החלק בביט גדול מהיתרה, ההפרש נטען מהאשראי
+const bitNeed = (bitPart, have) => bitKnown() && bitPart > have + 0.005 ? r2(bitPart - have) : 0;
+const topupItem = (n, it) => ({ id: uid(), amount: n, store: TOPUP, details: `${fmt(n)} מהאשראי, בשביל ${it.store || it.details}`, category: '', tags: [], payment: TOPUP, music: false, date: it.date });
 
 function renderHome(){
   const anim = ui.anim; ui.anim = false;
@@ -1053,7 +1113,7 @@ function renderHome(){
   renderQuick(anim);
   $('#hLbl').textContent = isCur ? 'הוצאת החודש, עד היום' : 'סה״כ ב' + MONTHS[mi];
   countTo($('#hTotal'), total, fmtHero, true);
-  const cashM = cashSum(mRows), bitM = sum(mRows.filter(r => r.payment === BIT));
+  const cashM = cashSum(mRows), bitM = mRows.reduce((a, r) => a + paidBy(r, BIT), 0);
   $('#hSplit').textContent = cashM + bitM > 0 ? [`אשראי ${fmt0(total - cashM - bitM)}`, cashM ? `מזומן ${fmt0(cashM)}` : '', bitM ? `ביט ${fmt0(bitM)}` : ''].filter(Boolean).join(' · ') : '';
   const pk = ymAdd(k, -1);
   const prev = sum(rows.filter(r => ym(r.date) === pk && (!isCur || +r.date.slice(8) <= dayN)));
@@ -1063,7 +1123,10 @@ function renderHome(){
   } else $('#hCompare').textContent = '';
   const st = [];
   if (music > 0) st.push(`<div class="stat"><span>בלי מוזיקה</span><b>${fmt0(noMusic)}</b><small>${svgF('music')} מוזיקה ${fmt0(music)}</small></div>`);
-  st.push(`<div class="stat"><span>ממוצע ליום</span><b>${fmt0(noMusic / dayN)}</b>${music > 0 ? '<small>בלי מוזיקה</small>' : ''}</div>`);
+  const avgTxt = fmt0(noMusic / dayN);
+  st.push(isCur
+    ? `<div class="stat"><span>הוצאתי היום</span><b>${fmt0(sum(mRows.filter(r => r.date === todayStr())))}</b><small>ממוצע יומי ${avgTxt}</small></div>`
+    : `<div class="stat"><span>ממוצע ליום</span><b>${avgTxt}</b>${music > 0 ? '<small>בלי מוזיקה</small>' : ''}</div>`);
   const paceAt = st.length; st.push(paceStat(rows, k, isCur, dayN));
   if (isCur) {
     const box = (kind, label, val, note, color) => {
@@ -1082,40 +1145,9 @@ function renderHome(){
   renderInsights(rows, k, isCur, dayN, anim);
   renderFind();
 
-  // עוגה
-  const byCat = {};
-  mRows.forEach(r => { const c = r.category || 'אחר'; byCat[c] = (byCat[c] || 0) + r.amount; });
-  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
-  $('#catCount').textContent = cats.length ? mRows.length + ' הוצאות' : '';
-  $('#dTotal').textContent = fmt0(total);
-  let off = 0; const gap = cats.length > 1 ? 0.7 : 0, segs = [];
-  $('#donut').innerHTML = `<circle cx="21" cy="21" r="15.9155" stroke="rgba(255,255,255,.07)"></circle>` + cats.map(([c, v]) => {
-    const p = total ? v / total * 100 : 0, len = Math.max(p - gap, 0.01); segs.push(len);
-    const s = `<circle cx="21" cy="21" r="15.9155" stroke="${catColor(c)}" stroke-dasharray="${anim ? '0 100' : len + ' ' + (100 - len)}" stroke-dashoffset="${-off}" stroke-linecap="${p > 3 ? 'round' : 'butt'}"><title>${esc(c)} ${fmt0(v)}</title></circle>`;
-    off += p; return s;
-  }).join('');
-  if (anim) requestAnimationFrame(() => requestAnimationFrame(() => $$('#donut circle').slice(1).forEach((c, i) => c.setAttribute('stroke-dasharray', segs[i] + ' ' + (100 - segs[i])))));
-  const shown = ui.catsAll ? cats : cats.slice(0, 6);
-  $('#legend').innerHTML = cats.length ? shown.map(([c, v]) => `<button class="lg" data-ocat="${esc(c)}">${icon('', c)}<span class="n">${cdot(c)}<span>${esc(c)}</span></span><span class="p">${Math.round(v / total * 100)}%</span><b>${fmt0(v)}</b></button>`).join('')
-    + (cats.length > 6 ? `<button class="more" id="catMore">${ui.catsAll ? 'פחות' : 'עוד ' + (cats.length - 6) + ' קטגוריות'}</button>` : '') : '<div class="empty">אין הוצאות בחודש הזה</div>';
-  if (anim) stagger($('#legend'));
-
-  // השנה
-  const lastM = yr === now.getFullYear() ? now.getMonth() : 11;
-  const ms = []; for (let i = 0; i <= lastM; i++) ms.push(yr + '-' + pad(i + 1));
-  const sums = ms.map(m => sum(rows.filter(r => ym(r.date) === m)));
-  const ytot = sums.reduce((a, b) => a + b, 0), withData = sums.filter(s => s > 0).length;
-  $('#yTitle').textContent = yr === now.getFullYear() ? yr + ' עד עכשיו' : 'השנה ' + yr;
-  $('#yTotal').textContent = fmt0(ytot);
-  $('#yAvg').textContent = fmt0(withData ? ytot / withData : 0);
-  const smax = Math.max(...sums, 1);
-  $('#barsV').innerHTML = sums.map(s => `<span>${s ? short(s) : ''}</span>`).join('');
-  $('#bars').innerHTML = ms.map((m, i) => `<button data-month="${m}" class="${m === k ? 'sel' : ''} ${sums[i] ? '' : 'empty'}" title="${mLabel(m)} ${fmt0(sums[i])}"><i style="height:${Math.max(sums[i] / smax * 100, 3)}%;--i:${i}"></i><span>${MONTHS[i].slice(0, 3)}</span></button>`).join('');
-  if (anim) { const b = $('#bars'); b.classList.remove('grow'); void b.offsetWidth; b.classList.add('grow'); }
-
   renderSubs(rows);
 
-  const rec = (isCur ? rows : mRows).slice(0, 10);
+  const rec = allRows(true).filter(r => isCur || ym(r.date) === k).slice(0, 10);
   $('#rTitle').textContent = isCur ? 'הוצאות אחרונות' : 'הוצאות אחרונות ב' + MONTHS[mi];
   $('#recent').innerHTML = groupHtml(rec) || '<div class="empty">אין הוצאות עדיין</div>';
   if (anim) stagger($('#recent'));
@@ -1131,12 +1163,24 @@ function quickList(){
     x.n++; if ([5, 6].includes(D(r.date).getDay()) === we) x.same++;
     x.amts[r.amount] = (x.amts[r.amount] || 0) + 1;
   });
-  return Object.values(g).filter(x => x.n >= 3 && !today.has(x.store + '|' + x.details)).map(x => {
+  const list = Object.values(g).filter(x => x.n >= 3 && !today.has(x.store + '|' + x.details)).map(x => {
     const near = (hours[x.store] || []).filter(v => Math.abs(v - h) <= 1.5).length;
     x.score = x.n + x.same * 2 + near * 4;
-    x.amount = +Object.entries(x.amts).sort((a, b) => b[1] - a[1])[0][0];
+    const top = Object.entries(x.amts).sort((a, b) => b[1] - a[1])[0];
+    x.amount = +top[0]; x.steady = top[1] / x.n >= 0.5;   // הסכום חוזר לפחות בחצי מהפעמים
     return x;
-  }).sort((a, b) => b.score - a.score).slice(0, 4);
+  }).filter(x => x.steady)   // סכום שמשתנה מביקור לביקור (למשל קניות בסופר) לא מתאים להזנה מהירה
+    .sort((a, b) => b.score - a.score);
+  // וויד: נקנה לעיתים רחוקות, ולכן מופיע תמיד, במחיר שחוזר הכי הרבה השנה
+  const wRows = rows.filter(r => r.category === WEED && r.date.slice(0, 4) === t.slice(0, 4));
+  const wList = list.filter(x => x.cat !== WEED);
+  if (wRows.length && !rows.some(r => r.date === t && r.category === WEED)) {
+    const amts = {}; wRows.forEach(r => amts[r.amount] = (amts[r.amount] || 0) + 1);
+    const last = a => wRows.find(r => r.amount == a).date;   // השורות מסודרות מהחדשה לישנה
+    const amount = +Object.entries(amts).sort((a, b) => b[1] - a[1] || last(b[0]).localeCompare(last(a[0])))[0][0];
+    return [...wList.slice(0, 3), { store: wRows[0].store || WEED, details: '', cat: WEED, amount, n: wRows.length }];
+  }
+  return wList.slice(0, 4);
 }
 let quick = [];
 function renderQuick(anim){
@@ -1156,7 +1200,7 @@ function renderInsights(rows, k, isCur, dayN, anim){
   const up = diffs.filter(x => x.a > 0 && x.v > x.a * 1.25).sort((a, b) => (b.v - b.a) - (a.v - a.a))[0];
   const dn = diffs.filter(x => x.a > 100 && x.v < x.a * .75).sort((a, b) => (a.v - a.a) - (b.v - b.a))[0];
   if (up) out.push({ i: 'up', c: '#ff9f0a', t: `<b>${esc(up.c)}</b> ${isCur ? 'עד עכשיו' : 'החודש'}: ${fmt0(up.v)}, <b>פי ${(up.v / up.a).toFixed(1)}</b> מהממוצע שלך${isCur ? ' לנקודה הזו' : ''}` });
-  if (dn) out.push({ i: 'down', c: '#30d158', t: `<b>${esc(dn.c)}</b> נמוך ב־<b>${Math.round((1 - dn.v / dn.a) * 100)}%</b> מהרגיל (${fmt0(dn.v)} מול ${fmt0(dn.a)})` });
+  if (dn) out.push({ i: 'down', c: '#30d158', t: dn.v > 0 ? `<b>${esc(dn.c)}</b> נמוך ב־<b>${Math.round((1 - dn.v / dn.a) * 100)}%</b> מהרגיל (${fmt0(dn.v)} מול ${fmt0(dn.a)})` : `על <b>${esc(dn.c)}</b> עוד לא הוצאת ${isCur ? 'החודש' : 'בחודש הזה'} (בדרך כלל ${fmt0(dn.a)}${isCur ? ' עד עכשיו' : ''})` });
   const bySrc = {}; mRows.forEach(r => { if (r.store) { const s = bySrc[r.store] || (bySrc[r.store] = { v: 0, n: 0 }); s.v += r.amount; s.n++; } });
   const top = Object.entries(bySrc).sort((a, b) => b[1].v - a[1].v)[0];
   if (top) out.push({ i: 'star', c: '#ffd60a', t: `הכי הרבה הלך ל<b>${esc(top[0])}</b>: ${fmt0(top[1].v)} ב־${times(top[1].n)}` });
@@ -1287,14 +1331,19 @@ async function saveSubs(){
 
 /* פריט ברשימה */
 function itemHtml(r){
+  if (isTopup(r)) return `<div class="swrap"><div class="sw-act rep"></div><div class="sw-act del">מחק${svgF('trash')}</div>
+    <div class="item topup" data-ref="${esc(refOf(r))}">${icon('ביט', 'ביט')}<div class="t"><div class="s"><span>טעינת ביט</span></div>
+      <div class="d">${esc(r.details)} · לא נספר בסכומים${r.pending ? ' · <span class="pend">ממתין</span>' : ''}</div></div>
+    <div class="a"><b>+${fmt(topupOf(r))}</b><span class="paytag bit">טעינה</span></div></div></div>`;
+  const parts = payParts(r), split = parts.length > 1;
   const title = r.store || r.details, det = r.store ? r.details : '';
   const extra = (r.tags || []).filter(t => t !== r.category && !MTYPES.includes(t));
   if (!extra.includes(SASHA) && isSasha(r)) extra.push(SASHA);
   return `<div class="swrap"><div class="sw-act rep">${svgF('repeat')}שוב היום</div><div class="sw-act del">מחק${svgF('trash')}</div>
     <div class="item" data-ref="${esc(refOf(r))}">${icon(r.store, r.category)}
     ${cdot(r.category)}<div class="t"><div class="s"><span>${esc(title)}</span></div>
-      <div class="d">${esc(r.category || 'ללא קטגוריה')}${extra.length ? ' · <span class="tg">' + extra.map(esc).join(', ') + '</span>' : ''}${det ? ' · ' + esc(det) : ''}${r.pending ? ' · <span class="pend">ממתין</span>' : ''}</div></div>
-    <div class="a"><b>${fmt(r.amount)}</b>${r.payment === 'מזומן' ? '<span class="cashtag">מזומן</span>' : ''}</div></div></div>`;
+      <div class="d">${esc(r.category || 'ללא קטגוריה')}${extra.length ? ' · <span class="tg">' + extra.map(esc).join(', ') + '</span>' : ''}${det ? ' · ' + esc(det) : ''}${split ? ' · ' + parts.map(x => esc(x.pay) + ' ' + fmt(x.amount)).join(' + ') : ''}${r.pending ? ' · <span class="pend">ממתין</span>' : ''}</div></div>
+    <div class="a"><b>${fmt(r.amount)}</b>${split ? '<span class="paytag">מפוצל</span>' : r.payment === 'מזומן' ? '<span class="cashtag">מזומן</span>' : r.payment === BIT ? '<span class="paytag bit">ביט</span>' : ''}</div></div></div>`;
 }
 function groupHtml(rows){
   const by = []; rows.forEach(r => { const g = by[by.length - 1]; g && g.d === r.date ? g.rs.push(r) : by.push({ d: r.date, rs: [r] }); });
@@ -1340,7 +1389,7 @@ function renderCal(anim){
   const dv = $('#dayView');
   if (ui.cal === 'year') { dv.classList.add('hide'); return; }
   dv.classList.remove('hide');
-  const dr = rows.filter(r => r.date === ui.sel);
+  const dr = allRows(true).filter(r => r.date === ui.sel);
   dv.dataset.dgrp = ui.sel;
   dv.innerHTML = `<div class="h"><h2><span class="hi">${svgF('cal')}</span>${dayLabel(ui.sel)}</h2><span class="sub">${dr.length ? fmt(sum(dr)) : ''}</span></div>` + (dr.length ? dr.map(itemHtml).join('') : '<div class="empty">אין הוצאות ביום הזה</div>');
   stagger(dv);
@@ -1369,8 +1418,8 @@ function fillListFilters(){
 function renderList(anim){
   fillListFilters();
   const q = norm($('#lSearch').value), m = $('#lMonth').value, c = $('#lCat').value;
-  const rows = allRows().filter(r => (!m || ym(r.date) === m) && (!c || inCat(r, c)) && (!q || norm(r.store + ' ' + r.details + ' ' + r.category + ' ' + (r.tags || []).join(' ')).includes(q)));
-  $('#lCount').textContent = rows.length + ' הוצאות';
+  const rows = allRows(true).filter(r => (!m || ym(r.date) === m) && (!c || inCat(r, c)) && (!q || norm(r.store + ' ' + r.details + ' ' + r.category + ' ' + (r.tags || []).join(' ')).includes(q)));
+  $('#lCount').textContent = rows.filter(r => !isTopup(r)).length + ' הוצאות';
   $('#lSum').textContent = fmt(sum(rows));
   $('#lList').innerHTML = groupHtml(rows.slice(0, 400)) || '<div class="empty">לא נמצאו הוצאות</div>';
   if (anim) stagger($('#lList'));
@@ -1393,6 +1442,7 @@ function renderCats(anim){
   const g = $('#cgrid');
   g.innerHTML = tiles.map(x => `<button class="tile ${x.v ? '' : 'zero'} ${ui.openCat === x.c ? 'on' : ''} ${x.c === SASHA ? 'sasha' : x.c === MUSIC ? 'music' : ''}" style="--c:${catColor(x.c)}" data-tcat="${esc(x.c)}">${icon('', x.c)}<span class="tn">${cdot(x.c)}<span>${esc(x.c)}</span></span><b>${fmt0(x.v)}</b><small>${x.c === WEED && x.n ? grams(pr.filter(r => inCat(r, WEED))) + ' גרם · ' : ''}${times(x.n)}</small></button>`).join('');
   if (anim) stagger(g);
+  renderCharts(p, pr, rows, anim);
   if (ui.openCat) {
     const idx = tiles.findIndex(x => x.c === ui.openCat);
     if (idx >= 0) {
@@ -1402,6 +1452,45 @@ function renderCats(anim){
       g.children[after].after(det);
     }
   }
+}
+/* גרפים בלשונית הקטגוריות: העוגה לפי התקופה שנבחרה, והשנה בחודשים */
+const folds = store.get('fold', { year: true });   // השנה מקופלת כברירת מחדל
+function paintFolds(){ $$('[data-foldkey]').forEach(c => { const shut = !!folds[c.dataset.foldkey]; c.classList.toggle('shut', shut); c.querySelector('.fold-h').setAttribute('aria-expanded', String(!shut)); }); }
+function renderCharts(p, pr, rows, anim){
+  paintFolds();
+  // עוגה
+  const total = sum(pr), byCat = {};
+  pr.forEach(r => { const c = r.category || 'אחר'; byCat[c] = (byCat[c] || 0) + r.amount; });
+  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+  $('#catCount').textContent = cats.length ? fmt0(total) : '';
+  $('#dTotal').textContent = fmt0(total);
+  const on = k => anim === true || anim === k;   // anim: true לשניהם, או שם של גרף אחד
+  const dAnim = on('donut') && !folds.donut;
+  let off = 0; const gap = cats.length > 1 ? 0.7 : 0, segs = [];
+  $('#donut').innerHTML = `<circle cx="21" cy="21" r="15.9155" stroke="rgba(255,255,255,.07)"></circle>` + cats.map(([c, v]) => {
+    const pc = total ? v / total * 100 : 0, len = Math.max(pc - gap, 0.01); segs.push(len);
+    const sv = `<circle cx="21" cy="21" r="15.9155" stroke="${catColor(c)}" stroke-dasharray="${dAnim ? '0 100' : len + ' ' + (100 - len)}" stroke-dashoffset="${-off}" stroke-linecap="${pc > 3 ? 'round' : 'butt'}"><title>${esc(c)} ${fmt0(v)}</title></circle>`;
+    off += pc; return sv;
+  }).join('');
+  if (dAnim) requestAnimationFrame(() => requestAnimationFrame(() => $$('#donut circle').slice(1).forEach((c, i) => c.setAttribute('stroke-dasharray', segs[i] + ' ' + (100 - segs[i])))));
+  const shown = ui.catsAll ? cats : cats.slice(0, 6);
+  $('#legend').innerHTML = cats.length ? shown.map(([c, v]) => `<button class="lg" data-tcat="${esc(c)}">${icon('', c)}<span class="n">${cdot(c)}<span>${esc(c)}</span></span><span class="p">${Math.round(v / total * 100)}%</span><b>${fmt0(v)}</b></button>`).join('')
+    + (cats.length > 6 ? `<button class="more" id="catMore">${ui.catsAll ? 'פחות' : 'עוד ' + (cats.length - 6) + ' קטגוריות'}</button>` : '') : '<div class="empty">אין הוצאות בתקופה הזו</div>';
+  if (dAnim) stagger($('#legend'));
+
+  // השנה של התקופה, בחודשים. לחיצה על חודש בוחרת אותו למעלה
+  const now = new Date(), yr = +p.to.slice(0, 4), selM = ui.per === 'month' ? p.from.slice(0, 7) : '';
+  const lastM = yr === now.getFullYear() ? now.getMonth() : 11;
+  const ms = []; for (let i = 0; i <= lastM; i++) ms.push(yr + '-' + pad(i + 1));
+  const sums = ms.map(m => sum(rows.filter(r => ym(r.date) === m)));
+  const ytot = sums.reduce((a, b) => a + b, 0), withData = sums.filter(v => v > 0).length;
+  $('#yTitle').textContent = yr === now.getFullYear() ? yr + ' עד עכשיו' : 'השנה ' + yr;
+  $('#yHead').textContent = fmt0(ytot);
+  $('#yTotal').textContent = fmt0(ytot);
+  $('#yAvg').textContent = fmt0(withData ? ytot / withData : 0);
+  const smax = Math.max(...sums, 1);
+  $('#bars').innerHTML = ms.map((m, i) => `<button data-cmonth="${m}" class="${m === selM ? 'sel' : ''} ${sums[i] ? '' : 'empty'}" title="${mLabel(m)} ${fmt0(sums[i])}"><i style="height:${Math.max(sums[i] / smax * 100, 3)}%;--i:${i}">${sums[i] ? `<em>${short(sums[i])}</em>` : ''}</i><span>${MONTHS[i].slice(0, 3)}</span></button>`).join('');
+  if (on('year') && !folds.year) { const b = $('#bars'); b.classList.remove('grow'); void b.offsetWidth; b.classList.add('grow'); }
 }
 const grams = rs => Math.round(rs.reduce((a, r) => a + gramsOf(r.details), 0) * 10) / 10;
 function heartsHtml(){
@@ -1470,7 +1559,7 @@ function catDetail(c, p, rows){
   // לפי חודשים
   const y = p.to.slice(0, 4), lastM = +y === new Date().getFullYear() ? new Date().getMonth() : 11;
   const ms = [...Array(lastM + 1)].map((_, i) => y + '-' + pad(i + 1)), vs = ms.map(m => sum(rows.filter(r => ym(r.date) === m && inCat(r, c)))), mx = Math.max(...vs, 1);
-  h += sec('chart', 'לפי חודשים ב־' + y, `<div class="bars-v">${vs.map(v => `<span>${v ? short(v) : ''}</span>`).join('')}</div><div class="bars sm grow">${ms.map((m, i) => `<button class="${ui.per === 'month' && p.from.slice(0, 7) === m ? 'sel' : ''} ${vs[i] ? '' : 'empty'}" data-cmonth="${m}"><i style="height:${Math.max(vs[i] / mx * 100, 3)}%;--i:${i}${vs[i] ? ';background:' + col : ''}"></i><span>${MONTHS[i].slice(0, 3)}</span></button>`).join('')}</div>`);
+  h += sec('chart', 'לפי חודשים ב־' + y, `<div class="bars sm grow">${ms.map((m, i) => `<button class="${ui.per === 'month' && p.from.slice(0, 7) === m ? 'sel' : ''} ${vs[i] ? '' : 'empty'}" data-cmonth="${m}"><i style="height:${Math.max(vs[i] / mx * 100, 3)}%;--i:${i}${vs[i] ? ';background:' + col : ''}">${vs[i] ? `<em>${short(vs[i])}</em>` : ''}</i><span>${MONTHS[i].slice(0, 3)}</span></button>`).join('')}</div>`);
   // ההוצאות עצמן
   if (rs.length) h += sec('list', 'ההוצאות', groupHtml(rs.slice(0, 8)) + (rs.length > 8 ? `<button class="link" data-lcatall="${esc(c)}" style="margin-top:8px">לכל ${rs.length} ההוצאות ‹</button>` : ''));
   return h + '</div>';
@@ -1547,7 +1636,10 @@ function openForm(pre = {}, editing = null){
   stats = null;
   form = { editing, orig: editing ? { ...pre } : null, cat: pre.category || '', catWhy: '', catQ: '', catOpen: false, catManual: !!editing,
     tags: (pre.tags || []).filter(t => !MTYPES.includes(t)), mtype: (pre.tags || []).find(t => MTYPES.includes(t)) || (editing && pre.category === MUSIC ? 'אחר' : ''), tagAuto: '', tagManual: !!editing, tagOpen: false,
-    pay: editing ? pre.payment : (pre.payment || 'אשראי'), payWhy: editing ? '' : 'ברירת מחדל', payManual: !!editing || !!pre.payment, payTouched: false, date: editing ? pre.date : todayStr(), icoKey: null };
+    split: { on: false, pay: '', amount: 0 }, pay: editing ? pre.payment : (pre.payment || 'אשראי'), payWhy: editing ? '' : 'ברירת מחדל', payManual: !!editing || !!pre.payment, payTouched: false, date: editing ? pre.date : todayStr(), icoKey: null };
+  const parts = editing || pre.split ? payParts(pre) : [];
+  if (parts.length > 1) { form.pay = parts[0].pay; form.split = { on: true, pay: parts[1].pay, amount: parts[1].amount }; }
+  $('#fSplitAmt').value = form.split.on ? form.split.amount : '';
   $('#fAmount').value = pre.amount || ''; sizeAmt();
   $('#fStore').value = pre.store || '';
   const isW = pre.category === WEED;
@@ -1564,7 +1656,7 @@ function openForm(pre = {}, editing = null){
 function openSheet(sh){
   sh.classList.add('on'); document.body.classList.add('lock');
   sh.querySelector('.panel').scrollTop = 0;
-  requestAnimationFrame(() => requestAnimationFrame(() => { sh.classList.add('show'); document.body.classList.add('sheet-open'); moveKnob($('#paySeg')); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { sh.classList.add('show'); document.body.classList.add('sheet-open'); moveKnob($('#paySeg')); moveKnob($('#paySeg2')); }));
 }
 function closeSheet(sh){
   sh.classList.remove('show'); document.body.classList.remove('sheet-open'); document.activeElement?.blur();
@@ -1644,7 +1736,27 @@ function paintPay(){
   const ask = !form.pay; seg.classList.toggle('ask', ask);
   const h = $('#payHint'); h.classList.toggle('ask', ask);
   h.textContent = ask ? form.payWhy + ' – איך שילמת הפעם?' : form.payManual ? (form.editing && !form.payTouched ? '' : 'נבחר ידנית') : 'זוהה אוטומטית · ' + form.payWhy;
+  // תשלום בביט גדול מהיתרה: מסבירים שההפרש ייטען מהאשראי
+  const it = readForm(), o = form.orig, cur = it.date && ym(it.date) === curYM();
+  const have = bitAvail() + (o && !form.editing?.pending && ym(o.date) === curYM() ? paidBy(o, BIT) : 0);
+  const need = cur && it.amount > 0 ? bitNeed(paidBy(it, BIT), have) : 0;
+  if (need) { h.classList.remove('ask'); h.textContent = `בביט יש ${fmt(have)} · ההפרש ${fmt(need)} ייטען מהאשראי וירשם כטעינת ביט, בלי להיספר פעמיים`; }
+  paintSplit();
 }
+// תשלום מפוצל: החלק הראשון הוא אמצעי התשלום שלמעלה, החלק השני כאן
+const formAmt = () => parseFloat(String($('#fAmount').value).replace(/[^\d.]/g, '')) || 0;
+function paintSplit(){
+  const s = form.split;
+  $('#splitBtn').classList.toggle('hide', s.on);
+  $('#splitRow').classList.toggle('hide', !s.on);
+  if (!s.on) return;
+  setSeg($('#paySeg2'), 'pay2', s.pay);
+  $$('#paySeg2 button').forEach(b => b.disabled = b.dataset.pay2 === form.pay);
+  const tot = formAmt(), a2 = s.amount, ok = tot > 0 && a2 > 0 && a2 < tot, el = $('#splitSum');
+  el.classList.toggle('bad', !ok && tot > 0 && a2 > 0);
+  el.textContent = ok ? `${form.pay || 'החלק הראשון'} ${fmt(tot - a2)} + ${s.pay} ${fmt(a2)}` : tot > 0 && a2 > 0 ? 'החלק השני צריך להיות קטן מהסכום הכולל' : 'כמה שולם ב' + s.pay + '?';
+}
+const otherPay = p => ['מזומן', 'אשראי', BIT].find(x => x !== p);
 function paintDate(){
   const isToday = form.date === todayStr(), d = D(form.date), n = dayDiff(form.date);
   $('#fDate').value = form.date;
@@ -1658,17 +1770,23 @@ function readForm(){
   let details = $('#fDetails').value.trim();
   const g = parseFloat(String($('#fGrams').value).replace(',', '.'));
   if (form.cat === WEED && g > 0) details = (noGrams(details) ? noGrams(details) + ' · ' : '') + g + ' גרם';
-  return { amount, store: $('#fStore').value.trim(), details, category: form.cat, tags, payment: form.pay, music: form.cat === MUSIC || tags.includes(MUSIC), date: form.date || todayStr() };
+  const it = { amount, store: $('#fStore').value.trim(), details, category: form.cat, tags, payment: form.pay, music: form.cat === MUSIC || tags.includes(MUSIC), date: form.date || todayStr() };
+  const s = form.split;
+  if (s.on && form.pay && s.pay && s.pay !== form.pay && s.amount > 0 && s.amount < amount) it.split = [{ pay: form.pay, amount: r2(amount - s.amount) }, { pay: s.pay, amount: r2(s.amount) }];
+  return it;
 }
 // הוספה חדשה: נכנסת לתור, ונשלחת רק אחרי שעבר הזמן לביטול
 function addNew(it, msg){
   const item = { ...it, id: uid() };
+  const need = ym(item.date) === curYM() ? bitNeed(paidBy(item, BIT), bitAvail()) : 0, top = need ? topupItem(need, item) : null;
+  if (top) queue.push({ item: top });   // קודם הטעינה, ואז ההוצאה
   queue.push({ item }); store.set('queue', queue);
+  if (top && !msg) msg = `נשמר ✓ · ${fmt(need)} נטענו לביט מהאשראי`;
   if (it.store && it.date === todayStr()) { const h = hours[it.store] || []; h.push(new Date().getHours() + new Date().getMinutes() / 60); hours[it.store] = h.slice(-30); store.set('hours', hours); }
   stats = null; ui.anim = true; render();
   holdFlush = Date.now() + 4500; clearTimeout(addNew.t); addNew.t = setTimeout(refresh, 4700);
   toast(msg || (navigator.onLine ? 'נשמר ✓' : 'נשמר במכשיר, יישלח כשיחזור חיבור'), () => {
-    queue = queue.filter(q => q.item.id !== item.id); store.set('queue', queue); stats = null; render(); toast('בוטל');
+    queue = queue.filter(q => q.item.id !== item.id && q.item.id !== top?.id); store.set('queue', queue); stats = null; render(); toast('בוטל');
   });
 }
 async function save(){
@@ -1680,6 +1798,7 @@ async function save(){
     if (m) { it.category = m.c; it.music = m.c === MUSIC; }
     else { toast('בחר קטגוריה'); form.catOpen = true; paintCat(); $('#catIn')?.focus(); return; }
   }
+  if (form.split.on && !it.split) { toast('בפיצול: כמה שולם בחלק השני? פחות מהסכום הכולל'); $('#fSplitAmt').focus(); return; }
   if (!it.payment) { toast('איך שילמת? אשראי, מזומן או ביט'); const s = $('#paySeg'); s.classList.remove('ask'); void s.offsetWidth; s.classList.add('ask'); return; }
   const btn = $('#fSave'); btn.disabled = true;
   try {
@@ -1691,10 +1810,13 @@ async function save(){
       } else {
         if (!navigator.onLine) { toast('עריכה אפשרית רק עם חיבור'); return; }
         const ref = form.editing.ref;
+        const cur = curYM(), inCur = x => ym(x.date) === cur;
+        const was = inCur(o) ? paidBy(o, 'מזומן') : 0, now = inCur(it) ? paidBy(it, 'מזומן') : 0;
+        const bWas = inCur(o) ? paidBy(o, BIT) : 0, bNow = inCur(it) ? paidBy(it, BIT) : 0;
+        const need = bitNeed(bNow - bWas, bitAvail());
         await api('edit', { item: { ...it, ref } });
-        const cur = curYM(), was = o.payment === 'מזומן' && ym(o.date) === cur ? o.amount : 0, now = it.payment === 'מזומן' && ym(it.date) === cur ? it.amount : 0;
-        const bWas = o.payment === BIT && ym(o.date) === cur ? o.amount : 0, bNow = it.payment === BIT && ym(it.date) === cur ? it.amount : 0;
-        await adjustWallet(was - now); await adjustBit(bWas - bNow);
+        if (need) await api('add', { items: [topupItem(need, it)] });
+        await adjustWallet(was - now); await adjustBit(bWas - bNow + need);
         closeForm(); refresh();
         toast('עודכן ✓', async () => { try { await api('edit', { item: { ...o, ref } }); await adjustWallet(now - was); await adjustBit(bNow - bWas); toast('בוטל'); refresh(); } catch (e) { toast('שגיאה: ' + e.message); } });
       }
@@ -1719,13 +1841,19 @@ async function commitDel(job){
   delQ = delQ.filter(j => j !== job);
   try {
     await api('delete', { ref: job.r.ref });
-    if (job.r.payment === 'מזומן' && ym(job.r.date) === curYM()) await adjustWallet(job.r.amount);
-    if (job.r.payment === BIT && ym(job.r.date) === curYM()) await adjustBit(job.r.amount);
+    if (ym(job.r.date) === curYM()) {
+      const c = paidBy(job.r, 'מזומן'), b = isTopup(job.r) ? -topupOf(job.r) : paidBy(job.r, BIT);
+      if (c) await adjustWallet(c); if (b) await adjustBit(b);
+    }
     delQ.forEach(j => { if (j.r.ref.sheet === job.r.ref.sheet && j.r.ref.row > job.r.ref.row) j.r.ref.row--; });
   } catch (e) { toast('שגיאה במחיקה: ' + e.message); }
   if (!delQ.length) { await refresh(); hidden.clear(); render(); }
 }
-function repeatRow(r){ addNew({ amount: r.amount, store: r.store, details: r.details, category: r.category, tags: r.tags || [], payment: r.payment, music: r.music, date: todayStr() }, 'נוסף שוב להיום ✓'); }
+function repeatRow(r){
+  if (isTopup(r)) { toast('טעינת ביט נרשמת לבד כשצריך'); return; }
+  const parts = payParts(r);
+  addNew({ amount: r.amount, store: r.store, details: r.details, category: r.category, tags: r.tags || [], payment: parts[0].pay, ...(parts.length > 1 ? { split: parts } : {}), music: r.music, date: todayStr() }, 'נוסף שוב להיום ✓');
+}
 
 /* הוספה מהירה, עם שאלה קצרה לפני שמוסיפים */
 let qItem = null;
@@ -1733,7 +1861,7 @@ function openQuick(x){
   const pay = guessPay(x.store, x.details).pay || 'אשראי';
   qItem = { ...x, payment: pay, tags: guessSasha(x.store, x.details, todayStr()) ? [SASHA] : [] };
   $('#qBody').innerHTML = `<div class="qhead">${icon(x.store, x.cat)}<div><b>${esc(x.store)}</b><span>${esc(x.details || '')}</span></div></div>
-    <div class="qamt"><span class="sub">סכום</span><input class="field" id="qAmt" inputmode="decimal" value="${x.amount}"></div>
+    <div class="qamt"><span class="sub">סכום</span><input class="field" id="qAmt" aria-label="סכום" inputmode="decimal" value="${x.amount}"></div>
     <div class="qmeta"><span class="chip">${cdot(x.cat)}${esc(x.cat)}</span><span class="chip">${pay}</span><span class="chip">היום</span>${qItem.tags.length ? `<span class="chip">${heartSm}סשה</span>` : ''}</div>`;
   openSheet($('#qsheet'));
 }
@@ -1759,7 +1887,7 @@ function go(v, keep){
 let swiped = 0;
 document.addEventListener('click', e => {
   if (Date.now() - swiped < 350) return;
-  const t = e.target.closest('[data-sub],[data-mtype],[data-cyc],[data-sclose],#subAdd,[data-go],[data-ref],[data-day],[data-ymonth],[data-store],[data-det],[data-cat],[data-tag],[data-untag],[data-pay],[data-month],[data-cmonth],[data-ocat],[data-tcat],[data-lcatall],[data-fq],[data-fqgo],[data-mode],[data-cal],[data-per],[data-quick],[data-close],[data-qclose],[data-sync],#catMore,#catChange,#catCancel,#tagAdd,#fqAll,[data-boxedit],#boxOk');
+  const t = e.target.closest('[data-sub],[data-mtype],[data-cyc],[data-sclose],#subAdd,[data-go],[data-ref],[data-day],[data-ymonth],[data-store],[data-det],[data-cat],[data-tag],[data-untag],[data-pay],[data-pay2],[data-month],[data-cmonth],[data-ocat],[data-tcat],[data-lcatall],[data-fq],[data-fqgo],[data-mode],[data-cal],[data-per],[data-quick],[data-close],[data-qclose],[data-sync],#catMore,[data-fold],#catChange,#catCancel,#tagAdd,#fqAll,[data-boxedit],#boxOk');
   if (!t) return;
   const ds = t.dataset;
   if (ds.sub) openSub(ds.sub);
@@ -1770,7 +1898,7 @@ document.addEventListener('click', e => {
   else if (ds.close !== undefined) closeForm();
   else if (ds.qclose !== undefined) closeSheet($('#qsheet'));
   else if (ds.sync !== undefined) refresh();
-  else if (ds.ref) { const r = allRows().find(x => refOf(x) === ds.ref); if (r) openForm(r, r.pending ? { pending: true, id: r.id } : { ref: r.ref }); }
+  else if (ds.ref) { const r = allRows(true).find(x => refOf(x) === ds.ref); if (r && isTopup(r)) toast('טעינת ביט לא נספרת בסכומים. למחיקה: החלקה ימינה'); else if (r) openForm(r, r.pending ? { pending: true, id: r.id } : { ref: r.ref }); }
   else if (ds.day) { ui.sel = ds.day; renderCal(); }
   else if (ds.ymonth) { ui.cal = 'month'; ui.calAnchor = ds.ymonth + '-01'; ui.sel = ds.ymonth === curYM() ? todayStr() : ds.ymonth + '-01'; renderCal(true); }
   else if (ds.store !== undefined) { pickStore(ds.store); $('#fDetails').focus(); }
@@ -1780,7 +1908,8 @@ document.addEventListener('click', e => {
   else if (ds.tag) { form.tags.push(ds.tag); form.tagManual = true; form.tagOpen = false; paintTags(); }
   else if (ds.untag) { form.tags = form.tags.filter(x => x !== ds.untag); form.tagManual = true; paintTags(); }
   else if (t.id === 'tagAdd') { form.tagOpen = !form.tagOpen; paintTags(); }
-  else if (ds.pay) { form.pay = ds.pay; form.payManual = true; form.payTouched = true; paintPay(); }
+  else if (ds.pay) { form.pay = ds.pay; form.payManual = true; form.payTouched = true; if (form.split.pay === ds.pay) form.split.pay = otherPay(ds.pay); paintPay(); }
+  else if (ds.pay2) { if (ds.pay2 !== form.pay) { form.split.pay = ds.pay2; paintPay(); } }
   else if (ds.month) { ui.month = ds.month; ui.anim = true; renderHome(); }
   else if (ds.cmonth) { ui.per = 'month'; ui.pOff = monthOff(ds.cmonth); renderCats(); }
   else if (ds.ocat !== undefined) { ui.per = 'month'; ui.pOff = monthOff(ui.month); ui.openCat = ds.ocat; go('cats', true); }
@@ -1791,7 +1920,12 @@ document.addEventListener('click', e => {
   else if (ds.cal) { ui.cal = ds.cal; ui.calAnchor = ui.sel || todayStr(); renderCal(true); }
   else if (ds.per) { ui.per = ds.per; ui.pOff = 0; renderCats(true); }
   else if (ds.quick !== undefined) openQuick(quick[+ds.quick]);
-  else if (t.id === 'catMore') { ui.catsAll = !ui.catsAll; renderHome(); }
+  else if (t.id === 'catMore') { ui.catsAll = !ui.catsAll; renderCats(); }
+  else if (ds.fold) {
+    folds[ds.fold] = !folds[ds.fold]; store.set('fold', folds);
+    const p = periodRange(ui.per, ui.pOff), rows = allRows();
+    renderCharts(p, rows.filter(r => r.date >= p.from && r.date <= p.to), rows, folds[ds.fold] ? false : ds.fold);
+  }
   else if (t.id === 'catChange') { form.catOpen = true; form.catQ = ''; $('#catBox').innerHTML = ''; paintCat(); $('#catIn').focus(); }
   else if (t.id === 'catCancel') { form.catOpen = false; form.catQ = ''; paintCat(); }
   else if (t.id === 'fqAll') openList({ q: ui.fq, month: '' });
@@ -1802,6 +1936,7 @@ const monthOff = k => (+k.slice(0, 4) - new Date().getFullYear()) * 12 + (+k.sli
 async function saveBox(){
   const inp = $('#boxIn'), kind = inp.dataset.box, n = parseFloat(inp.value); ui.edit = null;
   if (isNaN(n)) { renderHome(); return; }
+  if (n < 0) { toast(kind === 'bit' ? 'היתרה בביט לא יורדת מתחת ל־0' : 'אין מזומן במינוס'); renderHome(); return; }
   db[kind] = n; store.set('cache', db); renderHome();
   try { await api(kind === 'bit' ? 'setBit' : 'setWallet', { amount: n }); toast('עודכן ✓'); } catch (e) { toast('שגיאה: ' + e.message); }
 }
@@ -1864,7 +1999,13 @@ $('#fStore').addEventListener('input', () => { storeSugg(); detSugg(); autoFill(
 $('#fDetails').addEventListener('input', () => { detSugg(); autoFill(); });
 $('#catBox').addEventListener('input', e => { if (e.target.id === 'catIn') { form.catQ = e.target.value; paintCat(); } });
 $('#catBox').addEventListener('keydown', e => { if (e.target.id === 'catIn' && e.key === 'Enter') { e.preventDefault(); const m = catMatches(form.catQ)[0]; if (m) setCat(m.c); } });
-$('#fAmount').addEventListener('input', sizeAmt);
+$('#fAmount').addEventListener('input', () => { sizeAmt(); paintPay(); });
+$('#fSplitAmt').addEventListener('input', e => { form.split.amount = parseFloat(String(e.target.value).replace(/[^\d.]/g, '')) || 0; paintPay(); });
+$('#splitBtn').addEventListener('click', () => {
+  form.split = { on: true, pay: form.pay === 'אשראי' || !form.pay ? 'מזומן' : 'אשראי', amount: 0 }; $('#fSplitAmt').value = '';
+  paintPay(); requestAnimationFrame(() => moveKnob($('#paySeg2'))); setTimeout(() => $('#fSplitAmt').focus(), 60);
+});
+$('#splitOff').addEventListener('click', () => { form.split = { on: false, pay: '', amount: 0 }; paintPay(); });
 $('#fAmount').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#fStore').focus(); } });
 $('#fStore').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#fDetails').focus(); } });
 $('#fDetails').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (form.cat && form.pay) save(); else if (!form.cat) { form.catOpen = true; paintCat(); $('#catIn')?.focus(); } } });
@@ -1934,7 +2075,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { if
     el.classList.remove('drag'); el.classList.add('back'); el.style.transform = '';
     el.parentElement.querySelectorAll('.sw-act').forEach(a => a.style.opacity = 0);
     if (Math.abs(dx) < 90) return;
-    const r = allRows().find(x => refOf(x) === el.dataset.ref); if (!r) return;
+    const r = allRows(true).find(x => refOf(x) === el.dataset.ref); if (!r) return;
     dx > 0 ? removeRow(r) : repeatRow(r);
   };
   document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
@@ -1943,7 +2084,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { if
 /* לחיצה ארוכה על הוצאה וגרירה: שינוי הסדר באותו יום, או העברה ליום אחר (גם על יום בלוח) */
 let reo = null;
 const sheetOfDay = day => MONTHS[+day.slice(5, 7) - 1] + ' ' + day.slice(2, 4);
-const rowOfItem = i => allRows().find(x => refOf(x) === i.dataset.ref);
+const rowOfItem = i => allRows(true).find(x => refOf(x) === i.dataset.ref);
 const grpRows = g => [...g.querySelectorAll('.swrap > .item')].map(rowOfItem).filter(x => x && !x.pending);
 (() => {
   let timer = null, cand = null, sx = 0, sy = 0, px = 0, py = 0, raf = 0;
@@ -2014,7 +2155,7 @@ const grpRows = g => [...g.querySelectorAll('.swrap > .item')].map(rowOfItem).fi
     cancelAnimationFrame(raf);
     const { w, r, over } = reo;
     let day, list;
-    if (over) { day = over.dataset.day; list = [r, ...allRows().filter(x => x.date === day && !x.pending && x !== r)]; }
+    if (over) { day = over.dataset.day; list = [r, ...allRows(true).filter(x => x.date === day && !x.pending && refOf(x) !== refOf(r))]; }
     else { const g = w.closest('[data-dgrp]'); day = g.dataset.dgrp; list = grpRows(g); }
     const unchanged = day === r.date && JSON.stringify(list.map(refOf)) === reo.before;
     over?.classList.remove('drop'); w.classList.remove('lift'); w.style.transform = '';
@@ -2042,8 +2183,10 @@ async function arrange(r, day, list){
     await api('arrange', { day, move: moved ? old.ref : null, order });
     if (moved) {
       const cur = curYM(), was = ym(old.date) === cur, now = ym(day) === cur;
-      if (old.payment === 'מזומן' && was !== now) await adjustWallet(was ? old.amount : -old.amount);
-      if (old.payment === BIT && was !== now) await adjustBit(was ? old.amount : -old.amount);
+      if (was !== now) {
+        const sg = was ? 1 : -1, c = paidBy(old, 'מזומן'), b = isTopup(old) ? -topupOf(old) : paidBy(old, BIT);
+        if (c) await adjustWallet(sg * c); if (b) await adjustBit(sg * b);
+      }
     }
     toast(moved ? 'הועבר ליום ' + D(day).getDate() + '.' + (D(day).getMonth() + 1) + ' ✓' : 'הסדר עודכן ✓');
   } catch (e) { toast('שגיאה בהזזה: ' + e.message); }

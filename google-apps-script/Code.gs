@@ -97,18 +97,35 @@ function getOrCreateMonth_(m) {
   return sh;
 }
 
+var TOPUP = 'טעינת ביט';      // העברה מהאשראי לביט: לא הוצאה, ולכן בלי סכום בעמודות F ו-G (הסכום כתוב בפירוט)
+var PAYS = ['אשראי', 'מזומן', 'ביט'];
+function r2_(n) { return Math.round(Number(n) * 100) / 100; }
+
+// עמודות E (אמצעי תשלום), F (מזומן), G (כל השאר)
+function payCols_(it, amount) {
+  if (it.payment === TOPUP) return [TOPUP, '', ''];
+  var parts = (it.split || []).filter(function (p) { return p && PAYS.indexOf(p.pay) >= 0 && Number(p.amount) > 0; });
+  if (parts.length > 1) {                                   // תשלום מפוצל, למשל "מזומן 50 + אשראי 30"
+    var cash = 0, other = 0;
+    parts.forEach(function (p) { if (p.pay === 'מזומן') cash += Number(p.amount); else other += Number(p.amount); });
+    return [parts.map(function (p) { return p.pay + ' ' + r2_(p.amount); }).join(' + '), cash ? r2_(cash) : '', other ? r2_(other) : ''];
+  }
+  var isCash = it.payment === 'מזומן';
+  return [it.payment === 'ביט' ? 'ביט' : isCash ? 'מזומן' : 'אשראי', isCash ? amount : '', isCash ? '' : amount];
+}
+
 function rowValues_(it) {
   var d = new Date(it.date + 'T12:00:00');
   var amount = Number(it.amount) || 0;
-  var cash = it.payment === 'מזומן';
+  var pay = payCols_(it, amount);
   return [
     d.getDate() + '.' + (d.getMonth() + 1),
     DAYS[d.getDay()],
     String(it.store || '').trim(),
     String(it.details || '').trim(),
-    it.payment === 'ביט' ? 'ביט' : cash ? 'מזומן' : 'אשראי',
-    cash ? amount : '',
-    cash ? '' : amount,
+    pay[0],
+    pay[1],
+    pay[2],
     String(it.category || '').trim(),
     !!it.music
   ];
